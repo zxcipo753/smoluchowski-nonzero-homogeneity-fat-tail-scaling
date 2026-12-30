@@ -15,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For every degree -1 &lt; &lambda; &lt; 1, a common unit-mass datum with a logarithmic mass tail rules out late-time tightness on every spatial scale for every mass-conserving solution with kernel xy<sup>&lambda;-1</sup> + yx<sup>&lambda;-1</sup>. For x<sup>&lambda;</sup> + y<sup>&lambda;</sup> with 0 &lt; |&lambda;| &le; 613/1000 and for a class of finite mixtures, every mass-conserving solution of finite positive mass converges after rescaling to a unique profile.</p><p>For the Brownian kernel, a nonzero narrow limit of the number measures with factor t exists on some scale exactly when the initial Bernstein transform varies regularly at zero with index 1/3 &lt; &theta; &le; 1. Every such limit is a dilation of the normalized profile. Below index one the condition is regular variation of the cumulative number tail of index -&theta;. At index one it is slow variation of truncated mass. At index 1/3 a solution exists exactly when the initial moment of order 1/3 is finite at infinity, and then tN(t) tends to zero.</p><p>For 2&kappa; + (x/y)<sup>p</sup> + (y/x)<sup>p</sup> the classification includes 0 &lt; p &le; 17/50 and &kappa; &ge; p/(2-3p), with threshold p.</p>",
+  "description": "For every degree -1 < λ < 1, a common unit-mass datum with a logarithmic mass tail rules out late-time tightness on every spatial scale for every mass-conserving solution with kernel xy^(λ-1) + yx^(λ-1). For x^(λ) + y^(λ) with 0 < |λ| ≤ 613/1000 and for a class of finite mixtures, every mass-conserving solution of finite positive mass converges after rescaling to a unique profile.\n\nFor the Brownian kernel, a nonzero narrow limit of the number measures with factor t exists on some scale exactly when the initial Bernstein transform varies regularly at zero with index 1/3 < θ ≤ 1. Every such limit is a dilation of the normalized profile. Below index one the condition is regular variation of the cumulative number tail of index -θ. At index one it is slow variation of truncated mass. At index 1/3 a solution exists exactly when the initial moment of order 1/3 is finite at infinity, and then tN(t) tends to zero.\n\nFor 2κ + (x/y)^(p) + (y/x)^(p) the classification includes 0 < p ≤ 17/50 and κ ≥ p/(2-3p), with threshold p.\n\nThe Stage-1 Lean 4 archive proves Lemmas 3.2, 4.2 and 6.1 and Corollary 6.7 under the stated conventions and covers parts of eight more results, with none of Theorems A–D fully formalized.",
   "keywords": [
     "Smoluchowski coagulation equation",
     "dynamical scaling",
@@ -26,11 +26,28 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.5281/zenodo.25785700",
+      "relation": "isVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25786866",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
       "identifier": "https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling",
       "relation": "isSupplementedBy",
       "scheme": "url",
       "resource_type": "software"
     }
   ],
-  "version": "1.1.0"
+  "version": "1.1.1",
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
+    }
+  ]
 }

@@ -4,7 +4,9 @@
 December 30, 2026  
 Correspondence to Qian Peng at [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)
 
-[Paper](main.pdf) · [Manuscript source](main.tex) · [PDF source](main.typ) · [Exact checks](verify.py) · [Checksums](SHA256SUMS.txt)
+[Paper](main.pdf) · [Manuscript source](main.tex) · [Exact checks](verify.py) · [Checksums](SHA256SUMS.txt)
+
+[Zenodo concept DOI](https://doi.org/10.5281/zenodo.25785700) links the successive deposits of this preprint.
 
 ## Results
 
@@ -67,16 +69,17 @@ in Section 11 do not assert optimality.
 
 ## Reading and checking the paper
 
-The canonical manuscript is [main.tex](main.tex). The accompanying
-[PDF](main.pdf) was typeset from [main.typ](main.typ), a standalone
-Typst rendering of the same text. It can be reproduced with Typst
-using the bundled New Computer Modern fonts.
+The [PDF](main.pdf) is compiled from [main.tex](main.tex). To reproduce it with Tectonic and the cached TeX bundle, run
+```sh
+SOURCE_DATE_EPOCH=0 tectonic --only-cached -Z deterministic-mode main.tex
+shasum -a 256 -c SHA256SUMS.txt
+```
 
 From this directory run the following command with Python 3 and
 assertions enabled. Only the standard library is needed.
 
 ~~~sh
-OMP_NUM_THREADS=1 python3 -B -W error verify.py
+OMP_NUM_THREADS=1 python3 -IB -W error verify.py
 ~~~
 
 A successful run prints six PASS lines and ends with
@@ -96,15 +99,30 @@ The construction of solutions, compactness, infinite series,
 quadratic forms and limit arguments are proved analytically in the paper.
 No proof assumes a result from an unrefereed preprint.
 
+## Lean 4 formalization
+
+The archive Smoluchowski-lean4-stage1-v111.tar.gz contains a partial Lean 4 formalization. Under the measure and Borel measurability conventions in SCOPE.md, it proves Lemmas 3.2, 4.2 and 6.1 and Corollary 6.7. It covers parts of Theorem C, Lemmas 5.1, 7.4 and 8.1, Propositions 6.2, 6.6 and 10.4 and Corollary 11.4. Some of these deductions assume analytic estimates or evolution equations. The other 36 numbered results have no formal proof here. The proofs of Theorems A–D remain analytic, and none of the four is fully formalized.
+
+### Checking the release asset
+
+Compare the archive's SHA-256 with the digest supplied with the release. From the repository root, extract the asset into a fresh directory and run the following checks with Python 3.8 or later and XZ Utils.
+
+```sh
+shasum -a 256 Smoluchowski-lean4-stage1-v111.tar.gz
+mkdir stage1
+tar -xzf Smoluchowski-lean4-stage1-v111.tar.gz -C stage1
+cd stage1/Smoluchowski
+shasum -a 256 -c SHA256SUMS
+xz -t Smoluchowski.ndjson.xz
+OMP_NUM_THREADS=1 python3 -IB -W error check_scope.py --source ../../main.tex
+```
+
+The checker compares the export, both sets of recorded logs and the numbered statements. It does not run a kernel or decide mathematical equivalence. See `SCOPE.md` for the hypotheses of each deduction and `verification.json` for the inventory.
+
 ## Citation and license
 
-See [CITATION.cff](CITATION.cff) for the article and companion software
-and [Zenodo metadata](.zenodo.json) for the preprint.
-The [repository](https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling)
-and [concept DOI](https://doi.org/10.5281/zenodo.25785700) identify
-the public archives. Use the checksums to identify the files in this copy.
-The license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+[CITATION.cff](CITATION.cff) identifies the preprint and the companion software. The [deposit metadata](.zenodo.json) links to the [repository](https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling). The license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Author contributions and AI disclosure
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.

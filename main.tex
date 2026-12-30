@@ -9,7 +9,7 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \allowdisplaybreaks[1]
-\theoremstyle{plain}
+\newtheoremstyle{spaced}{\topsep}{\topsep}{\itshape\rightskip=0pt plus 1fil}{}{\bfseries}{.}{5pt plus 1pt minus 1pt}{}\theoremstyle{spaced}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{proposition}{Proposition}[section]
@@ -2693,9 +2693,13 @@ the quadratic forms, infinite series, regular variation and the
 passage from measure convergence to a pointwise density asymptotic
 are proved analytically in the preceding sections.
 
+\subsection*{Lean 4 formalization}
+
+The archive \texttt{Smoluchowski-lean4-stage1-v111.tar.gz} contains a partial Lean 4 formalization. Under the measure and Borel measurability conventions in \texttt{SCOPE.md}, it proves Lemmas 3.2, 4.2 and 6.1 and Corollary 6.7. It covers parts of Theorem C, Lemmas 5.1, 7.4 and 8.1, Propositions 6.2, 6.6 and 10.4 and Corollary 11.4. Some of these deductions assume analytic estimates or evolution equations. The other 36 numbered results have no formal proof here. The proofs of Theorems A--D remain analytic, and none of the four is fully formalized.
+
 \section*{Author contributions and AI disclosure}
 
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \raggedright
