@@ -1,0 +1,1795 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black, hypertexnames=false, hyperfootnotes=false]{hyperref}
+\hypersetup{
+  pdftitle={Dynamical Scaling at Nonzero Homogeneity and the Brownian Fat-Tail Threshold for Smoluchowski's Coagulation Equation},
+  pdfauthor={Qian Peng and Peiwei Wu}
+}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+
+\title{Dynamical Scaling at Nonzero Homogeneity\\
+  and the Brownian Fat-Tail Threshold for\\
+  Smoluchowski's Coagulation Equation}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.}
+  \and Peiwei Wu}
+\date{December 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each degree $-1<\lambda<1$ we exhibit a strictly positive
+two-power coagulation kernel and a unit-mass datum for which no
+time-dependent spatial dilation keeps the mass laws tight at late
+times. For $x^\lambda+y^\lambda$ with $0<|\lambda|\le 1/2$ and for
+a family of mixed perturbations, every mass-conserving solution
+converges after rescaling to a unique unit-mass profile. For the
+Brownian kernel we characterize attraction to infinite-mass profiles
+by regular variation of the cumulative number tail. For a tail
+of index $-\theta$ with $0<\theta<1$, rescaling with number
+factor $t$ yields a nonzero normalized limit precisely when
+$\theta>1/3$. At $\theta=1/3$ the initial moment of order $1/3$
+at infinity decides existence, and every solution satisfies $tN(t)\to0$. We determine the spatial
+scale and the pointwise density asymptotic. The comparison argument
+uses a quadratic form in logarithmic frequency and extends to
+$2\kappa+(x/y)^p+(y/x)^p$ for $\kappa\ge1$ and $0<p\le1/3$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Homogeneity fixes a candidate similarity scale for a mass-conserving
+coagulation equation. Does it also force the rescaled mass to remain
+on that scale? For infinite mass a different question arises. Which
+initial tails select a self-similar law when the number measure is
+multiplied by time? We answer the first question in the negative
+at every degree in $(-1,1)$, prove attraction for two families of
+kernels of nonzero degree, and answer the second question for the
+Brownian kernel. In the last problem the distinction between a
+density and its integral at infinity determines where the threshold
+lies.
+
+\subsection{Previous results and the questions addressed here}
+
+For the solvable kernels, Menon and Pego characterized the domains of
+attraction under weak convergence \cite{MenonPego04} and studied uniform
+convergence in self-similar variables \cite{MenonPego05}. For homogeneous
+kernels beyond those examples, Fournier and Lauren\c{c}ot
+\cite{FL05} established existence of finite-mass self-similar
+solutions. Fat-tailed profiles were constructed by Niethammer and
+Vel\'azquez for the diagonal kernel \cite{NV11} and for locally
+bounded kernels \cite{NV13}. The work of Niethammer, Throm and Vel\'azquez \cite{NTV16},
+first circulated in 2014, covers singular kernels including the
+Brownian kernel. The tail parameter in their existence theorem
+corresponds to $\theta$ below. Throm \cite{Throm17} treated
+uniqueness of fat-tailed profiles for small perturbations of the
+constant kernel. Ca\~nizo and Throm \cite{CT19} proved dynamical
+scaling for small bounded perturbations of that kernel.
+
+Two phenomena bear directly on the limits of universality.
+Bonacini, Niethammer and Vel\'azquez \cite{BNV17} constructed
+finite-mass self-similar solutions with time-dependent tails when
+the larger-size exponent is one. Theorem~\ref{thm:A} follows
+the evolution of one explicit initial law and excludes tightness
+under \emph{every} spatial dilation. For diagonal coagulation,
+Lauren\c{c}ot, Niethammer and Vel\'azquez \cite{LNV16} analyzed
+oscillations in rescaled variables. Section~\ref{sec:construction}
+also exhibits the dyadic mechanism for atomic data and a smooth
+kernel supported near the diagonal.
+
+Several recent manuscripts address finite mass. For the full
+degree-zero Brownian rate
+\[
+ K_{\mathrm B}(x,y)=2+(x/y)^{1/3}+(y/x)^{1/3},
+\]
+Haoyuan Wu and Zechen Wang \cite{WW26} (December 28, 2026) report
+uniqueness of the stationary profile at fixed mass. Kaiwen Jin
+\cite{Jin26} (December 29, 2026) also studies profile uniqueness
+and reports dynamical convergence from smooth, compactly supported
+unit-mass densities. Peng and Wu \cite{PW26} (December 30, 2026)
+give a global dynamical scaling result for every mass-conserving
+weak solution from finite positive mass. Sean Litsey \cite{Litsey26}
+(December 29, 2026) treats stationary uniqueness for a single
+symmetric power sum $x^\alpha y^\beta+x^\beta y^\alpha$ with
+$-1<\alpha\le0$ and $\alpha\le\beta<1$. In degree zero this
+includes the pair of reciprocal powers and excludes the full
+Brownian sum with its additional constant. The stationary question
+alone does not settle dynamical attraction.
+
+The finite-mass Brownian problem and the use of a mean profile by
+Wu and Wang \cite{WW26} motivate our choice of a time-dependent
+weight. Theorem~\ref{thm:B} concerns dynamics at nonzero degree.
+Theorem~\ref{thm:C} concerns infinite mass and gives both directions
+of the attraction criterion, including the normalization of the
+scale. All proofs in this paper are self-contained and assume no
+result from any unrefereed preprint. In particular, the recent
+manuscripts cited above supply context only.
+
+\subsection{Weak solutions and notation}
+
+Let $D_c x=cx$ for $c>0$ and write $(D_c)_\# n$ for the pushforward of $n$. Set
+$H(z)=1-e^{-z}$, $L(z)=H(z)/z=\int_0^1 e^{-uz}\,du$ with $L(0)=1$, and
+\[
+  F_i(n,q)=\int x^i H(qx)\,n(dx),\qquad F=F_0,\qquad
+   M_i(n)=\int x^i\,n(dx),\qquad N=M_0 .
+\]
+We suppress arguments when the law and frequency are clear. The unknown $n$ is a
+nonnegative Radon number measure on $(0,\infty)$. Write $\Delta f=f(x+y)-f(x)-f(y)$
+and $\Gamma(v)=\int_0^\infty e^{-z}z^{v-1}dz$ for $v>0$. We use the integrated form
+of Smoluchowski's coagulation equation
+\begin{equation}\label{eq:weak}
+  \begin{aligned}
+   \frac{d}{dt}\int f\,dn_t&=Q(n_t;f)\\
+   &=\frac12\iint K(x,y)\,[f(x+y)-f(x)-f(y)]\,dn_t(x)\,dn_t(y).
+  \end{aligned}
+\end{equation}
+On compact positive-time intervals we take as tests bounded Lipschitz functions
+vanishing at zero. On intervals starting at time zero we take bounded smooth tests
+vanishing at zero with bounded first and second derivatives. We require absolute
+integrability of the collision integrands in time and sizes on the indicated
+intervals. In the finite-mass problem $xn_t$ is narrowly continuous and has constant
+mass $M\in(0,\infty)$. In the infinite-mass problem we require $(1\wedge x)n_t$
+finite and narrowly continuous. Narrow convergence uses all bounded continuous tests
+on the open half-line. A self-similar profile means a measure whose indicated dilates
+solve \eqref{eq:weak} on positive time intervals. No uniqueness of the initial value
+problem is presupposed.
+
+Throughout, $C$ denotes a finite positive constant which may change
+from line to line. Subscripts indicate particular dependencies. We write
+$xg$ for the measure $x\,g(dx)$ and $g(x)$ for a density when one exists.
+
+\subsection{Main results}
+
+\begin{theorem}[Failure under a degree restriction alone]\label{thm:A}
+For every $-1<\lambda<1$, put $c=1-\lambda$ and
+\[
+  K=x y^{-c}+y x^{-c},\qquad
+   n_0(dx)=\mathbf{1}_{\{x\ge e\}}\frac{dx}{x^2(\log x)^2}.
+\]
+There is a global mass-conserving solution of mass one. For every such solution and
+each $D>0$,
+\begin{equation}\label{eq:escape}
+  \int_1^T (xn_t)\big((0,D(1+ct)^{1/c}]\big)\,\frac{dt}{t}
+   =O_D(1+\log\log(e+T)).
+\end{equation}
+There is no nonzero vague limit at the mass-preserving similarity scale. In fact, no
+time-dependent spatial dilation makes the mass laws uniformly tight at late times.
+\end{theorem}
+
+\noindent For $\lambda=1/2$ the two exponents are $-1/2,1$. A second example in
+Section~\ref{sec:construction} has strictly sublinear growth in each large argument
+and a smooth kernel which vanishes away from the diagonal.
+
+\begin{theorem}[Attraction at nonzero degree]\label{thm:B}
+For either of the following rates, every finite-mass datum admits a mass-conserving
+solution and every such solution tends to the same unit-mass profile after
+normalization.
+
+\begin{enumerate}
+\item $K=x^\lambda+y^\lambda$ for $0<|\lambda|\le 1/2$.
+\item With $-1/3\le a\le b\le1/3$, $\lambda=a+b$, $0<|\lambda|\le1/3$, and
+$0\le\eta<1$,
+\[
+  K=x^\lambda+y^\lambda+\eta(x^a y^b+x^b y^a).
+\]
+\end{enumerate}
+
+More precisely, for $s=(1+(1-\lambda)Mt)^{1/(1-\lambda)}$,
+\[
+  (D_{1/s})_\#(xn_t/M)\longrightarrow x g_*
+\]
+narrowly. The unit-mass number profile $g_*$ is unique for this clock and has a
+density. Its unit-mass evolution is $s^{-1}(D_s)_\#g_*$ with $M=1$. The same
+uniqueness holds for the stationary weak formulation on compactly supported smooth
+tests specified in Section~\ref{sec:finite-energy}.
+\end{theorem}
+
+\noindent The first family is itself the two-power model with one exponent zero. The
+second allows both exponents in the additional term to be nonzero.
+
+\begin{theorem}[The Brownian tail threshold]\label{thm:C}
+Consider the family of degree-zero kernels
+\[
+  K=2\kappa+(x/y)^p+(y/x)^p,\qquad 0<p\le1/3,\quad \kappa\ge1 .
+\]
+Let $\Phi(k)=F(n_0,k)$ for a nonzero datum with finite $(1\wedge x)n_0$. Suppose
+\begin{equation}\label{eq:rv}
+  \Phi(uk)/\Phi(k)\longrightarrow u^\theta\quad(k\downarrow0,\ u>0),
+   \qquad 0<\theta<1.
+\end{equation}
+Condition \eqref{eq:rv} is equivalent to regular variation of the number tail
+$n_0((R,\infty))$ of index $-\theta$. It holds in particular for a number density of
+index $-\rho$ with $\rho=1+\theta$. A cumulative number tail of index $-\rho$ with
+$\rho>1$ would instead have finite first moment at infinity.
+
+\begin{enumerate}
+\item If $\theta>p$, solutions exist. Define $S(T)$ for large $T$ by
+$T\Phi(1/S(T))=1$. For every solution,
+\begin{equation}\label{eq:convergence}
+  T(D_{1/S(T)})_\# n_T\ \longrightarrow\ g_*
+\end{equation}
+narrowly as finite number measures. There is just one self-similar profile with
+$F(g_*,q)\sim q^\theta$ at zero. Its evolution for $r>0$ is
+$r^{-1}(D_{r^{1/\theta}})_\#g_*$, and it has a continuous density with
+\[
+  g_*(x)\sim\frac{\theta}{\Gamma(1-\theta)}x^{-1-\theta}
+   \quad(x\to\infty).
+\]
+For $n_0(x)\sim C x^{-1-\theta}$ one has
+$S(T)\sim(C\Gamma(1-\theta)T/\theta)^{1/\theta}$. Equation \eqref{eq:convergence}
+concerns measures, including data with atoms. Conversely, for any solution, narrow
+convergence to this $g_*$ with the number factor $T$ and any spatial scale implies
+\eqref{eq:rv} and asymptotic equivalence of that scale to $S(T)$.
+
+\item If $\theta<p$ there is no solution in the stated class. At $\theta=p$ one
+exists exactly when $\int_1^\infty x^p\,dn_0<\infty$. In this latter case every
+solution satisfies $T N(n_T)\to0$. Thus no choice of spatial scale in
+\eqref{eq:convergence} gives a nonzero limit. A concrete example is the density
+$\mathbf{1}_{x\ge e}x^{-1-p}(\log x)^{-2}$. Even a pure power $x^{-1-p}$ above $e$
+fails the necessary integrability condition.
+\end{enumerate}
+For $0<\theta\le p$ there is no nonzero self-similar solution of the form
+$r^{-1}(D_{r^{1/\theta}})_\#g$.
+\end{theorem}
+
+\noindent In particular the Brownian values $p=1/3,\ \kappa=1$ give attraction
+precisely on $4/3<\rho<2$ among the indicated regularly varying exponents. At the
+critical exponent the slowly varying factor can affect existence but cannot restore
+\eqref{eq:convergence} with a nonzero limit.
+
+\subsection{Proof strategy}
+
+The two counterexamples track quantities that the evolution cannot lose fast enough.
+In Theorem~\ref{thm:A} the quantity is the initial mass far to the right, measured by
+$1-F/k$ at a small fixed frequency $k$. At the critical Brownian exponent it is the
+excess $p$-moment above the similarity scale. In the positive cases we first extract
+paths defined for all logarithmic times. To compare two such paths we divide the
+squared transform difference by a transform of their mean, or a power of that
+transform. Its derivative along the evolution has a useful lower bound. One sign
+lemma for both powers then gives contraction on the whole time line. No results about
+coagulation profiles or dynamical convergence are inputs.
+
+Section~\ref{sec:construction} proves Theorem~\ref{thm:A}.
+Section~\ref{sec:sign} gives the common comparison lemma.
+Sections~\ref{sec:finite}--\ref{sec:finite-energy} prove Theorem~\ref{thm:B}.
+For Theorem~\ref{thm:C}, Section~\ref{sec:critical} settles existence
+and the critical case. Sections~\ref{sec:entrance}--\ref{sec:tail-energy}
+establish attraction and uniqueness, and
+Sections~\ref{sec:density}--\ref{sec:converse} determine the density tail
+and prove necessity. Section~\ref{sec:scope} records the limitations of
+the results.
+
+\section{Construction and two finite-mass counterexamples}\label{sec:construction}
+
+\subsection{Compactness and bounded rates}
+
+For a continuous, symmetric, nonnegative kernel $K$, take the bounded rate
+$K_j=\min(K,j)$ and a finite initial number measure with finite mass. We solve in the
+space of signed measures with norm $\|\nu\|=\int(1+x)\,d|\nu|$. It is complete by
+multiplication by $1+x$ and summation of series of summable total variations. The
+gain $G(\nu)=\frac12(x+y)_\#(K_j\nu\otimes\nu)$ is the diagonal
+of a bilinear map of norm at most $j/2$ by $1+x+y\le(1+x)(1+y)$, and $b_\nu(x)=\int
+K_j(x,y)\,d\nu(y)$ has supremum norm at most
+$j\|\nu\|$. On nonnegative continuous paths of norm at most $B=2\|n_0\|$ iterate
+\[
+  \nu\mapsto e^{-\int_0^t b_{\nu_s}\,ds}n_0+
+   \int_0^t e^{-\int_v^t b_{\nu_s}\,ds}G(\nu_v)\,dv .
+\]
+The zero datum gives the zero solution. For nonzero data this map preserves the ball
+for $\|n_0\|+TjB^2/2\le B$ and has Lipschitz constant at most $Tj\|n_0\|+TjB+T^2 j^2
+B^2/2$ there, by the unit Lipschitz bound for the exponential on negative arguments.
+For small $T$ successive differences are summable. Differentiation gives
+\eqref{eq:weak} and the tests $1,x$ give decreasing number and conserved mass.
+Iteration in time is global. Support in $[d,\infty)$ is preserved for $d>0$.
+
+We spell out the compactness argument used repeatedly. For measures $w(x)n(dx)$ of
+bounded total with $w=x$, $1\wedge x$, or $1$, uniform tightness means uniformly
+small tails at both endpoints. Extract distribution functions on rational points
+after mapping $x$ to $e^{-x}\in[0,1]$ and extracting totals. The right-continuous
+monotone extension defines the limit, and partitions at continuity points give
+convergence of continuous integrals on the compact interval. Tightness removes both
+endpoints and gives narrow convergence on the open interval.
+
+The values of $F(n,q)$ on positive rationals identify the limit. Indeed continuity
+gives all $q$, and the differences $F(q+1)-F(q)$ for integer $q\ge0$ are the
+polynomial moments of the finite measure $H(x)n(dx)$ in the variable $e^{-x}$.
+To approximate a continuous function on $[0,1]$ by polynomials,
+average its values at $j/m$ with binomial weights of parameter $z$.
+The mean of $j/m$ is $z$ and its variance is at most $1/(4m)$.
+For each $\delta>0$ the weight at distance at least $\delta$ from $z$
+is at most $1/(4m\delta^2)$, so uniform continuity proves the approximation. Also
+$H(qx)/w(x)$ is bounded and continuous.
+
+For paths with equicontinuous transforms on compact time intervals, first extract at
+rational times and rational frequencies and extend by equicontinuity. At each time
+all subsequential measure limits coincide by separation. Applying this to arbitrary
+converging sequences of times gives continuity and uniform convergence against each
+bounded continuous test. A diagonal extraction treats increasing time intervals.
+Products on compact size rectangles pass to the limit by approximating continuous
+functions by sums of products, for instance by linear interpolation in both
+variables.
+
+\subsection{Escape for a strictly positive two-power kernel}
+
+Here $xn_0$ is a probability supported on $[e,\infty)$. For every solution from this
+datum the support stays in $[1,\infty)$. Indeed $x\psi(x)$ is subadditive for
+nonnegative decreasing $\psi$, and one can use a smooth such $\psi$ positive below 1
+and zero from 1 onwards. With $\mu_t=xn_t$ set
+\[
+  W(t,k)=1-F(n_t,k)/k=\int (1-L(kx))\,d\mu_t.
+\]
+The collision difference of $H(kx)$ is $-H(kx)H(ky)$. For the full rate,
+\[
+  \partial_t W=F_1(n_t,k) F_{-c}(n_t,k)/k,\qquad
+   W\le F_1(n_t,k)\le2W .
+\]
+The inequalities follow by bounding the average of $e^{-u kx}$ on $0\le u\le1$ below
+by its minimum and above by the trapezoidal rule for a convex function. Also
+$F_{-c}/k=\int x^{-c} L(kx)\,d\mu_t\le1$.
+
+For clipped rates the equality becomes an upper bound. Thus $W(t,k)\le e^{2t} W(0,k)$
+uniformly in the clipping. Since $1-L(z)\ge e^{-1}$ for $z\ge1$, this gives tightness
+on every bounded time interval. The same estimates give equicontinuity at each
+frequency. The preceding construction passes to a mass-conserving solution since on
+the support $K\le x+y$, and the collision integrals of bounded tests outside a large
+rectangle go to zero uniformly by mass tightness and bounded number. The initial
+measure already has finite number, so the bounded-rate construction here needs no
+initial cutoff.
+
+For the full rate, at fixed $k$ we have
+\[
+  \int_1^T\!\int x^{-c}L(kx)\,d\mu_t\,dt
+   \ \le\ \log(1/W(0,k)).
+\]
+Indeed,
+\[
+ \partial_t\log W(t,k)
+ =\frac{F_1(n_t,k)}{W(t,k)}\frac{F_{-c}(n_t,k)}{k}
+ \ge\int x^{-c}L(kx)\,d\mu_t,
+\]
+and $0<W(0,k)\le W(t,k)\le1$. Now choose $k=(1+cT)^{-1/c}$. For $x\le
+D(1+ct)^{1/c}$ the integrand is
+at least $D^{-c} L(D)/(1+ct)$. For small $k$, $W(0,k)\ge e^{-1}/\log(1/k)$ by the
+explicit initial mass tail
+$\mu_0([R,\infty))=1/\log R$ for $R\ge e$.
+
+This proves \eqref{eq:escape}. A nonzero vague limit has a compactly supported
+nonnegative continuous test with positive limiting integral, forcing a lower bound of
+order $\log T$ in \eqref{eq:escape}. The contradiction also applies to any scale
+bounded above by a constant times $(1+ct)^{1/c}$. This is a dynamical failure even
+when $0<\lambda<1$ and the negative exponent lies in $(-1,0)$.
+
+\subsection{No alternative scale restores tightness}
+
+Suppose $\mu_t$ rescaled by some sizes $S_t>0$ were uniformly tight on the open
+half-line at all large times. Normalize instead by the unique $R(t)$ with
+$W(t,1/R(t))=1/2$. Indeed $W(t,k)$ increases continuously and strictly from zero to
+one in $k$.
+
+Tightness gives fixed $0<a<b$ with at least three quarters of the probability on $[a
+S_t,b S_t]$. Since $1-L$ tends to zero and one at the respective ends, $R(t)/S_t$ is
+bounded above and away from zero. The new rescaled laws are uniformly tight too. The
+new scale is nondecreasing by monotonicity of $W$ in time.
+
+Letting $k\uparrow\infty$ in the integrated equation for $F$ gives $N'=-M_{-c}$ since
+$M_1=1$. By Jensen $M_{-c}\ge N^{1+c}$ and hence $N(t)\le(ct)^{-1/c}$. Define
+\[
+  I(t)=\int_t^{2t}\int x^{-c}\,d\mu_u\,du .
+\]
+For any fixed $B>0$, split at $B t^{1/c}$. The upper part is at most $B^{-c}$. On the
+lower part use H\"older's inequality on $d\mu_u\,du$, with moment $x^{-1-c}$, and use
+that mass below a fixed size never increases. The latter follows by decreasing smooth
+cutoffs in the subadditive test $x\psi(x)$ and passage to the indicator. Thus
+\[
+  I(t)\le B^{-c}+N(t)^{c/(1+c)}
+         \left[t\mu_t((0,B t^{1/c}])\right]^{1/(1+c)} .
+\]
+Here the integral of $x^{-1-c}$ against $d\mu_u\,du$ on the lower part is at most
+$N(t)-N(2t)$. This bounds $I(t)$ uniformly for $t\ge1$. Along any sequence with
+$R(t)/t^{1/c}\to\infty$, tightness at the lower end shows $I(t)\to0$ by first fixing
+$B$ and then sending it to infinity.
+
+The inequality for $W$ gives $W(2t,k)\le e^{2I(t)} W(t,k)$. At $k=1/R(2t)$ this
+implies a uniform positive lower bound for $W(t,1/R(2t))$. By tightness at the upper
+end, $R(2t)/R(t)$ is therefore bounded at late times. Along any sequence with
+$R(t)/t^{1/c}\to\infty$, $W(t,1/R(2t))\to1/2$, forcing $R(2t)/R(t)\to1$. Indeed for
+a ratio at least
+$1+\epsilon$, $W(t,1/R(t))-W(t,1/R(2t))$ is bounded below by a positive constant by
+restricting to a fixed compact interval in $x/R(t)$ of mass at least one half and
+using strict increase of $1-L$.
+
+Consequently there is a threshold $D$ such that $R(2t)/R(t)\le 2^{1/(2c)}$ whenever
+$R(t)/t^{1/c}>D$ at sufficiently late times. Above this threshold
+\[
+ \frac{R(2t)}{(2t)^{1/c}}\le 2^{-1/(2c)}\frac{R(t)}{t^{1/c}}.
+\]
+Below the threshold the bounded doubling factor gives a fixed upper bound at the
+next step. Iterating
+from a fixed late interval $[t_0,2t_0]$ proves $R(t)=O(t^{1/c})$ for all late times.
+Tightness would then give a fixed positive mass below a constant times $t^{1/c}$
+throughout those times, contradicting \eqref{eq:escape}.
+
+\subsection{Smooth kernels supported near equal sizes}
+
+Fix $-1<\lambda<1$ and let $\chi$ be a smooth even nonnegative function supported in
+$(-\log 2,\log 2)$, with $\chi(0)=1$. Use $K=(xy)^{\lambda/2}\chi(\log(x/y))$. Start
+from one unit at size 1. Put mass $u_j$ at $2^j$, $j\ge0$, and
+$r_j=2^{(\lambda-1)j}$. Only equal sizes collide and
+\[
+  u_0'=-r_0u_0^2,\qquad u_j'=r_{j-1}u_{j-1}^2-r_ju_j^2\quad(j\ge1).
+\]
+The corresponding number measure is $n_t=\sum_{j\ge0}2^{-j}u_j(t)\delta_{2^j}$.
+Starting with $u_0(0)=1$ and all other entries zero, solve these scalar equations
+successively. Local existence follows by iterating their integral equations on a
+bounded ball for short time. Nonnegativity follows by the integrating factor for
+$u_j'+r_j u_j\,u_j$ with nonnegative source. Partial sums through $j$ have derivative
+$-r_j u_j^2$, hence are at most one and at least $1-tr_j$. This gives global
+existence, total mass one and uniform tightness on bounded time intervals.
+Substitution proves \eqref{eq:weak} by absolutely summable rates.
+
+Against $\exp(2\pi i\log_2 x)$ the mass law dilated by $1/s(t)$ integrates to
+$\exp(-2\pi i\log_2 s(t))$. For any continuous scale tending to infinity, $\log_2
+s(t)$ attains all sufficiently large integers and half-integers, so this integral has
+no limit. This example is separate from the strictly positive rate in
+Theorem~\ref{thm:A}.
+
+\section{A sign lemma for powers of either sign}\label{sec:sign}
+
+\subsection{Comparison in logarithmic frequency}
+
+This is the comparison used for the positive assertions. With a signed difference of
+two number measures let $h_i$ be the difference of their transforms $F_i$ and
+$h=h_0$. We only need one integral representation, even for a positive index.
+
+\begin{lemma}[Logarithmic comparison]\label{lem:sign}
+Let $0<v<1$ and take $u=h_\ell$, $V=h_{\ell-v}$ where both transforms are finite for
+each of the two measures. For a positive differentiable weight $W$ put
+\[
+  m(\log q)=\frac{v-qW'(q)/W(q)}2,\qquad
+   f(\log q)=\sqrt{q^v W(q)}\,u(q).
+\]
+Suppose $f$ decays exponentially at both ends of the logarithmic line, $u$ is bounded
+near zero and $u(q)=O(q^\beta)$ at infinity for some $0\le\beta<1-v$. If
+\[
+  0<m_0\le m\le1,\qquad m_0(1-v)\ge v,
+\]
+then
+\begin{equation}\label{eq:sign}
+  \int_0^\infty W(q)u(q)V(q)\,\frac{dq}{q}\ge0 .
+\end{equation}
+\end{lemma}
+For the comparison $h h_i$ with $i\ne0$, take $\ell=\max(i,0)$ and $v=|i|$. Thus a positive power
+can be treated by applying a negative power to the higher transform. This avoids a
+separate estimate for a fractional derivative.
+
+\begin{proof}
+Integrating $e^{-zx}z^{v-1}$ in the auxiliary variable gives
+\[
+  \begin{aligned}
+   \Gamma(v)V(q)
+   &=\int_0^\infty [u(q+z)-u(z)]z^{v-1}\,dz\\
+   &=\int_q^\infty [(z-q)^{v-1}-z^{v-1}]u(z)\,dz
+        -\int_0^q z^{v-1}u(z)\,dz .
+   \end{aligned}
+\]
+Tonelli's theorem gives the first line separately for each positive input. For the second,
+truncate at $R$ before translating. The end interval contributes
+$O_q(R^{v-1+\beta})\to0$.
+
+For a bounded nonnegative measurable rate $j(t)$ define
+\[
+  Q_j(f)=\int_0^\infty\int_{\mathbb R}
+   e^{-\int_t^{t+s} j(r)\,dr} f(t)f(t+s)\,dt\,ds .
+\]
+For rates bounded below by a positive constant, set
+\[
+  P_j(t)=\int_{-\infty}^t e^{-\int_y^t j}f(y)\,dy,\quad
+   R_j(t)=\int_t^\infty e^{-\int_t^y j}f(y)\,dy .
+\]
+These decay at both ends by the exponential bounds and satisfy $P_j'=f-jP_j$,
+$R_j'=jR_j-f$. Integration gives $Q_j=\int jP_j^2=\int jR_j^2\ge0$. This positivity
+holds also for rates reaching zero, by adding a positive constant and using $f\in
+L^1$.
+
+For strictly positive lower bounds, if $C^{-1}m\le j\le Cm$, then $Q_j\ge Q_m/C$. To
+see this set $w=(P_m+R_m)/2$. We have $w'=m(R_m-P_m)/2$ and
+\[
+  \int f w=Q_m=\int(mw^2+w'^2/m).
+\]
+Writing $f=P_j'+jP_j$ and integrating by parts gives
+\[
+  Q_m^2\le Q_j\int(jw^2+w'^2/j)\le C Q_j Q_m.
+\]
+Indeed $\int fw=\int P_j(jw-w')$, and the cross term
+$-2\int ww'$ vanishes at the endpoints. This proves the claim also if $Q_m=0$.
+
+Set $q=e^t$ and use $z=qe^s$ in the upper integral for $V$ and $z=qe^{-s}$ in the
+lower one, moving $t$ to the smaller logarithm in the latter. The two coefficients of
+$f(t)f(t+s)$ are
+\[
+  [(1-e^{-s})^{v-1}-1]\exp\!\left(\int_t^{t+s}m\right),
+   \qquad -\exp\!\left(-\int_t^{t+s}m\right).
+\]
+For $0<s<1$ the first is bounded by $C_v s^{v-1}$ and for $s\ge1$ it is bounded since
+$m\le1$. For $0<s<1$, Cauchy--Schwarz gives
+$\int_{\mathbb R}|f(t)f(t+s)|\,dt\le\|f\|_2^2$. For $s\ge1$ the
+double integral of $|f(t)f(t+s)|$ is bounded by $\|f\|_1^2$.
+In particular $f\in L^1\cap L^2$ gives absolute convergence and
+\[
+ \int_0^\infty W(q)|u(q)V(q)|\,\frac{dq}{q}
+ \le C_v\bigl(\|f\|_1^2+\|f\|_2^2\bigr).
+\]
+
+Expand $(1-z)^{v-1}=\sum_{n\ge0} d_n z^n$, where $d_0=1$ and $d_n=(1-v/n)d_{n-1}$ by
+differentiation. Thus the left side of \eqref{eq:sign} times $\Gamma(v)$ is
+\[
+  \sum_{n\ge1}d_n Q_{n-m}(f)-Q_m(f).
+\]
+The $n=1$ term is nonnegative even where $m=1$, since
+the corresponding rate $1-m$ is allowed to vanish. For $n\ge2$,
+$1\le(n-m)/m\le(n-m_0)/m_0$. The comparison with $j=n-m$ therefore gives
+$Q_{n-m}\ge m_0 Q_m/(n-m_0)$. Since $m_0\ge v$ and
+$d_{n-1}-d_n=v d_n/(n-v)$,
+\[
+  \sum_{n\ge2} d_n\frac{m_0}{n-m_0}
+   \ \ge\ \frac{m_0}{v}\sum_{n\ge2}(d_{n-1}-d_n)
+   =\frac{m_0(1-v)}v\ge1 .
+\]
+Here $d_n\to0$ by divergence of the harmonic series. This proves \eqref{eq:sign}.
+\end{proof}
+
+\subsection{Ordered slopes and the cost of a moving weight}
+
+We record two further elementary facts used with this lemma. The logarithmic slopes
+$\epsilon_i=q F_i'/F_i$ of the transforms of one nonzero measure, including an
+arithmetic mean, lie in $[0,1]$ and decrease as $i$ increases. Indeed they average
+the decreasing function $qx/(e^{qx}-1)$ with weights $x^i H(qx)$. Tilting by an
+increasing power decreases this average, by integrating the product of
+opposite-signed differences over two independent samples. Differentiation is
+justified by bounding derivatives on compact positive frequency intervals by a
+constant times the transform integrand at a fixed frequency.
+
+Second, for $0\le d\le1$ and $\phi(x)=x^d H(qx)$,
+\begin{equation}\label{eq:cost}
+  -\Delta\phi\le[x^d+y^d-(x+y)^d]H(qx)H(qy)
+               \le \min(x^d,y^d)H(qx)H(qy).
+\end{equation}
+Expand $H(q(x+y))$ as $H(qx)(1-H(qy))+H(qy)(1-H(qx))+H(qx)H(qy)$ and use monotonicity
+of $x^d$. The estimate controls the cost of differentiating the weight in the energy.
+
+\section{Compactness at nonzero degree}\label{sec:finite}
+
+For the proof of Theorem~\ref{thm:B} use $M^{-1}n_{t/M}$ to reduce to mass one. For
+the sum kernel put $c=\max(0,-\lambda)$ and $d=\max(0,\lambda)$. For the second
+kernel put $c=-\min(0,a,\lambda)$ and $d=\max(0,b,\lambda)$. Then $d-c=\lambda$,
+$c,d\le1/2$, and for $0<x\le y$,
+\begin{equation}\label{eq:kernel}
+  x^\lambda+y^\lambda\le K(x,y)\le4x^{-c}y^d .
+\end{equation}
+
+\subsection{Estimates in physical time}
+
+If $\lambda<0$, the probability proportional to $H(kx)n_t(dx)$ has mean at most
+$1/F$. Jensen's inequality gives
+\[
+-\partial_t F=F F_\lambda+\eta F_aF_b\ge F^{2-\lambda},
+\]
+omitting the mixed term for a sum. Passing $k\uparrow\infty$ gives
+$N(t)\le[(1-\lambda)t]^{-1/(1-\lambda)}$. For clipped rates with $j\ge2$ the lower
+bound $K_j\ge(1+x+y)^\lambda$ gives
+$-\partial_t F\ge F^2(1+2/F)^\lambda/2$. While $F\ge1$ this bounds the loss below by
+$3^\lambda F^2/2$. Consequently $N(t)\le C(1+t^{-1})$ for these approximations.
+
+If $\lambda>0$, write $J_R(t)=\int\min(x,R)\,dn_t$ and $N_R(t)=n_t([R,\infty))$. The
+$J_R$ are nonincreasing in time by subadditivity, and
+\[
+  \int_{t/2}^t N_r(u)^2\,du\le 2J_r(t/2)r^{-1-\lambda}.
+\]
+This follows by testing with $\min(x,r)$, whose collision loss equals $r$ when both
+sizes exceed or equal $r$. Here $K\ge r^\lambda$ on this region. The estimate holds
+for the clipped rates for $r\le1$. Bound $J_R(u)$ by $RN_R(u)$ plus $\sum_{j\ge1}2r
+N_r(u)$ for $r=2^{-j}R$. Averaging over $[t/2,t]$, using $J_r\le J_R$ for $r\le R$,
+and summing the geometric series gives
+\begin{equation}\label{eq:truncated}
+  J_R(t)\le C_\lambda [R^{1-\lambda} J_R(t/2)/t]^{1/2}
+   \quad\Longrightarrow\quad J_R(t)\le C'_\lambda R^{1-\lambda}/t.
+\end{equation}
+For the implication iterate the square-root inequality, using $J_R\le1$ at the last
+step and $\sum_{j\ge0}(j+1)2^{-j}<\infty$. For clipped rates use $R\le1$.
+
+For the full rates,
+\begin{equation}\label{eq:moment}
+  M_{1-c}(n_t)\le C t^{-c/(1-\lambda)} .
+\end{equation}
+For negative degree interpolate number and mass. For positive degree split at
+$R=t^{1/(1-\lambda)}$. Above $R$ use mass, and below sum the mass bounds
+\eqref{eq:truncated} multiplied by $(2^{-j-1}R)^{-c}$ on successive dyadic intervals.
+The series converges since $1-\lambda-c=1-d>0$.
+
+For the approximations at positive degree use $\min(1,R)$ and add a constant to the
+right side. At negative degree the clipped bound gives $C(1+t^{-c})$. In particular
+all these estimates are integrable at zero.
+
+For a full solution, \eqref{eq:kernel} and $F_d\le k^{1-d}$ give
+\begin{equation}\label{eq:defect}
+  0\le 1-F(n_t,k)/k
+   \le 1-F(n_0,k)/k+C k^{1-d}t^{(1-d)/(1-\lambda)} .
+\end{equation}
+Indeed the loss divided by $k$ is bounded by $C M_{1-c} k^{1-d}$, by splitting the
+double integral at $x=y$. For the approximations on bounded time intervals,
+use the respective initial law in the first term and replace the last
+term by $C_T k^{1-d}$.
+
+\subsection{Existence and passage to the limit}
+
+For all sufficiently large $j$, restrict the initial mass law to $[1/j,j]$, normalize
+to mass one, divide by $x$ and use the clipped evolution of
+Section~\ref{sec:construction}. The initial defects in \eqref{eq:defect} tend
+uniformly to zero as $k\downarrow0$, by dominated convergence against the original
+law and the bounded normalizing factors. Thus \eqref{eq:defect} gives tightness at
+infinity. The subadditive test $x\psi(x)$ with $\psi$ decreasing from one below $r$
+to zero above $2r$ bounds mass below $r$ by the initial mass below $2r$. The
+integrated loss bounds for $F$ give equicontinuity up to zero.
+Section~\ref{sec:construction} gives compactness of the mass paths. The bounds used
+for time continuity pass by truncation.
+
+Here and below the collision limit for $x\le y$ follows from
+\[
+  \begin{aligned}
+   K|\Delta f|&\le C_f x^{1-c} y^d &&\text{for Lipschitz tests},\\
+   K|\Delta f|&\le C_f x^{1-c} y^d\min(y,1)&&\text{for smooth tests}.
+  \end{aligned}
+\]
+Use the smaller of $2\|f'\|_\infty x$ and $\|f''\|_\infty xy$ for smooth tests. For
+Lipschitz tests when $y<1$ and number may be infinite, one must keep the ordering. On
+$2^{-j-1}<y\le2^{-j}=r$ the integral is bounded by $C r^{1-d}r^{d-\lambda}=C
+r^{1-\lambda}$ for positive degree on compact positive-time intervals. Indeed
+\eqref{eq:truncated} gives $\int_0^r x^{1-c}dn\le C r^{1-d}$ and shell number at most
+$C r^{-\lambda}$. At negative degree bounded number suffices, since $1-c>0$.
+
+For $y$ bounded below the small-$x$ contribution vanishes by the same moment
+estimates, and $y>R$ costs at most $C R^{d-1}$. This proves uniform control of the
+size cutoffs on compact positive-time intervals.
+
+On compact rectangles the rate is eventually unchanged. For smooth tests the second
+bound integrates in time down to zero by \eqref{eq:moment} and its clipped versions,
+since $y^d\min(y,1)\le y$. Endpoint terms converge against the mass laws. This
+constructs the required solution.
+
+\subsection{Entire paths in similarity variables}
+
+Put
+\[
+\begin{aligned}
+ \tau&=\log s, & s&=(1+(1-\lambda)t)^{1/(1-\lambda)},\\
+ g_\tau&=s(D_{1/s})_\# n_t, & \mathcal{D}&=\partial_\tau+q\partial_q.
+\end{aligned}
+\]
+We write $F_i=F_i(g_\tau,q)$. In these variables we have
+\begin{equation}\label{eq:finite-motion}
+  \mathcal{D} F=F-F F_\lambda-\eta F_a F_b .
+\end{equation}
+The mixed term is omitted for the sum. More generally $\mathcal{D}
+F_i=(1-i)F_i+Q(g_\tau;x^i H(qx))$ whenever this test is justified. These identities
+follow along characteristics with $q/s$ constant from \eqref{eq:weak} by homogeneity.
+
+For $t\ge1$, \eqref{eq:truncated} or the number bound gives
+$\int_{(0,r]}x\,dg_\tau\le C r^{1-\ell}$ for $r\le1$, where
+$\ell=\max(\lambda,0)$.
+At large sizes \eqref{eq:defect} with $k=q/s$ gives tightness, since the initial term
+tends uniformly to zero as $q\downarrow0$.
+
+For all indices used in \eqref{eq:finite-motion}, the contribution to the transform
+from below $r$ is bounded by $C q r^{1-d}$ for positive degree, or $C q r^{1-c}$ for
+negative degree. The contribution above $R$ is bounded by $R^{d-1}$. Thus transforms
+pass to mass limits, and \eqref{eq:finite-motion} gives time equicontinuity of $F$ on
+compact frequency intervals since $0\le\partial_q F\le1$. These statements also
+follow directly by integrating along characteristics.
+
+Given any sequence $\tau_j\to\infty$, apply the compactness argument
+of Section~\ref{sec:construction} to the translated mass paths
+$xg_{\tau_j+\tau}$. A subsequence converges locally uniformly in
+$\tau$ on the whole real line. We call the limits entire paths. Each limiting path has unit mass
+and, by \eqref{eq:defect},
+\begin{equation}\label{eq:finite-bounds}
+  0\le q-F\le C q^{2-d},\qquad
+   \int_{(0,r]}x\,dg\le C r^{1-\ell}\quad(0<r\le1).
+\end{equation}
+The initial term has disappeared at every fixed $q$. These paths solve
+\eqref{eq:finite-motion} and give weak solutions of \eqref{eq:weak} after undoing
+scaling. In detail, with $s_j=e^{\tau_j}$, put
+\[
+  \nu^{(j)}_r=s_j(D_{1/s_j})_\# n_{(s_j^{1-\lambda} r-1)/(1-\lambda)}.
+\]
+With this parameter $r$ the equation has right side $Q/(1-\lambda)$. The paths
+converge in mass on compact positive $r$ intervals to
+$r^{-1/(1-\lambda)}(D_{r^{1/(1-\lambda)}})_\#g_{\log r/(1-\lambda)}$.
+The positive-time cutoff estimates above pass \eqref{eq:weak} with this same factor
+to the limit.
+
+In particular the equation for $F_d$ holds along characteristics. For $d>0$ justify
+the unbounded test $x^d H(qx)$ by truncating it at height $m$ and sending $m$ to
+infinity. Its derivative
+is bounded by $C_q\min(1,x^{d-1})$, so the clipped tests have a
+common Lipschitz bound and the collision estimates above apply. The endpoint
+integrals converge by mass. For $d=0$ no clipping is needed.
+
+For later use, uniformly on entire paths, for $-c\le i\le d$ and any $\varepsilon>0$,
+\begin{equation}\label{eq:transform-bounds}
+  \begin{array}{ll}
+   C_i^{-1} q\le F_i(q)\le C_{i,\varepsilon}q^{1-\varepsilon}
+         &(0<q\le1),\\
+   C_i^{-1}\le F_i(q)\le C_{i,\varepsilon} q^{(\ell-i)_++\varepsilon}
+         &(q\ge1).
+   \end{array}
+\end{equation}
+Here $z_+=\max(z,0)$. For the lower bounds use a fixed compact interval carrying at
+least half the mass, by \eqref{eq:finite-bounds} and the upper mass tail $C
+R^{-(1-d)}$ derived from it using $1-L(1)>0$.
+
+For the first upper bound split at 1 and $1/q$. Above 1, a dyadic mass shell at size
+$r$ costs $C q r^{i-(1-d)}$ up to $1/q$, and $C r^{i-1-(1-d)}$ beyond it. Since $i\le
+d\le1/2$, this gives at worst a logarithm times $q$. If $d\le1/3$ it gives $Cq$.
+
+For the second upper bound split the small sizes at $1/q$ and use
+\eqref{eq:finite-bounds} on dyadic intervals. The part below $1/q$ costs
+$Cq^{\ell-i}$ since $1+i-\ell>0$. Between $1/q$ and 1 each shell costs $C
+r^{i-\ell}$. These bounds prove \eqref{eq:transform-bounds}.
+
+\section{Contraction at nonzero degree}\label{sec:finite-energy}
+
+\subsection{The sum kernel}
+
+Take two entire paths satisfying the bounds of Section~\ref{sec:finite}. A bar
+denotes arithmetic mean, $P=\bar{F}$, $h_i=F_i^{(1)}-F_i^{(2)}$, $h=h_0$.
+Polarization of \eqref{eq:finite-motion} gives
+\begin{equation}\label{eq:polarization}
+  \mathcal{D} h=(1-\bar{F}_\lambda)h-P h_\lambda
+                -\eta(\bar{F}_a h_b+\bar{F}_b h_a).
+\end{equation}
+We integrate in $dq/q$, invariant under the characteristic dilations. For the sum
+kernel take $k=2-|\lambda|$ and $E=h^2 q^{-k}/P$. As $\mathcal{D} P=P-\overline{F
+F_\lambda}$ and $\overline{F F_\lambda}\le2P\bar{F}_\lambda$, the product rule gives
+\begin{equation}\label{eq:sum-energy}
+  \mathcal{D} E\le -(k-1)E-2q^{-k} h h_\lambda .
+\end{equation}
+By \eqref{eq:sign} with $v=|\lambda|$ and $m=m_0=1$, the
+integral of $q^{-k}h h_\lambda$ is nonnegative. Its coefficient $-2$ therefore
+gives a nonpositive contribution. To check the hypotheses, the higher
+transform is $u=h_{\max(\lambda,0)}$. At infinity this is $O(q^\varepsilon)$ by
+\eqref{eq:transform-bounds}. Near zero it is $O(q^{1-\varepsilon})$. Thus
+$q^{(v-k)/2}u$ decays by a positive power at both ends if $\varepsilon<\min(v,1-v)$.
+The exponents at zero and infinity are then $v-\varepsilon$ and $v-1+\varepsilon$,
+respectively.
+
+Also $h^2/P\le4P$ at infinity, and $h=O(q^{2-d})$ at zero by
+\eqref{eq:finite-bounds}, so $\int E\,dq/q$ is uniformly bounded.
+
+\subsection{The mixed kernel}
+
+For the second family use
+\[
+  k=5/3,\qquad \gamma=\tfrac12\left(\tfrac12+\frac1{1+\eta}\right),
+   \qquad A=\bar{F}_d,\qquad E=q^{-k} h^2/A^\gamma.
+\]
+We have $1/2<\gamma\le 1/(1+\eta)$. For $x\le y$,
+\[
+  K(x,y)x^d\le (1+\eta)(x^\lambda y^d+x^d y^\lambda).
+\]
+For the sum terms use $d\ge0$. If $b\ge0$ use $b\le d$ for $x^a y^b x^d\le x^\lambda
+y^d$ and $b\ge0$ for $x^b y^a\le y^\lambda$. If $b<0$, the mixed sum is bounded by
+$x^\lambda+y^\lambda$ by expanding $(x^a-y^a)(x^b-y^b)\ge0$. Hence \eqref{eq:cost}
+gives
+\[
+  \mathcal{D} A\ge(1-d)A-(1+\eta)\overline{F_\lambda F_d}
+               \ge (1-d)A-2(1+\eta)\bar{F}_\lambda A.
+\]
+By \eqref{eq:polarization} we get
+\begin{equation}\label{eq:mixed-energy}
+  \begin{aligned}
+   \mathcal{D} E&\le -\delta E-
+    2 q^{-k} A^{-\gamma} h
+         [P h_\lambda+\eta(\bar{F}_a h_b+\bar{F}_b h_a)],\\
+   \delta&=k+\gamma(1-d)-2>0,
+  \end{aligned}
+\end{equation}
+since $d\le1/3$. The omitted local term is $-2[1-\gamma(1+\eta)]\bar{F}_\lambda
+E\le0$.
+
+For each product in brackets write $i$ for the index of the difference and
+$j=\lambda-i$ for the coefficient index. If $i=0$ the sign is immediate. Otherwise
+use \eqref{eq:sign} with $v=|i|$, $W=q^{-k}\bar{F}_j A^{-\gamma}$. Since $j\le d$,
+$0\le\epsilon_j-\gamma\epsilon_d\le1$ for the mean law. Thus
+\[
+  \begin{aligned}
+   m_0&=(2/3+v)/2\le m\le(5/3+v)/2\le1,\\
+   m_0(1-v)-v&=(1/3-v)(v+2)/2\ge0 .
+  \end{aligned}
+\]
+At zero $f^2=q^vW h_{\max(i,0)}^2=O(q^{v-k+3-\gamma})$ by \eqref{eq:transform-bounds}
+with $d\le1/3$. At infinity the exponent is at most
+\[
+  v-k+(\ell-j)_++2(\ell-\max(i,0))_++3\varepsilon
+   \le -1/3+3\varepsilon .
+\]
+Indeed $(\ell-j)_+\le1/3$ for either sign of $\lambda$. The higher transform grows at
+most as $q^{1/3+\varepsilon}$. Small positive $\varepsilon$ therefore suffices.
+
+All products are absolutely integrable also directly from
+\eqref{eq:finite-bounds}--\eqref{eq:transform-bounds}, using $(\ell-i)_+\le1/3$ for
+the coefficient pairs here. For the energy use $h=O(q^{2-d})$ at zero and
+$O(q^{1/3+\varepsilon})$ at infinity. All bounds are uniform on the real time line.
+
+\subsection{Uniqueness of entire paths and convergence}
+
+To integrate \eqref{eq:sum-energy} and \eqref{eq:mixed-energy},
+first multiply by the integrating factor for the positive constant $k-1$ or $\delta$
+and integrate along characteristics over a finite time interval. Integrate over a
+compact interval of initial frequencies in $dq/q$ and then exhaust the half-line. The
+displayed bounds give absolute convergence for all retained terms. With
+$\delta=k-1$ in \eqref{eq:sum-energy} and $\delta$ as
+in \eqref{eq:mixed-energy} for the mixed kernel, \eqref{eq:sign} yields
+\[
+ \int_0^\infty E(v,q)\,\frac{dq}{q}
+ \le e^{-\delta(v-u)}\int_0^\infty E(u,q)\,\frac{dq}{q}
+ \qquad (u<v).
+\]
+For fixed $v$, the factor $e^{-\delta(v-u)}$ tends to zero as
+$u\to-\infty$ and the earlier energy is uniformly bounded.
+Thus $h=0$ by continuity. Section~\ref{sec:construction} identifies the laws.
+
+Comparing with every time translate gives a constant path. Existence and subsequence
+compactness in Section~\ref{sec:finite} show that all original paths converge to this
+same profile. Otherwise some test and some subsequence would contradict subsequential
+convergence. The weak limit construction gives the self-similar solution and any
+stationary profile generating one is its own limit after a time shift. Scaling back
+the mass proves the dynamical assertion of Theorem~\ref{thm:B}.
+
+\subsection{Stationarity on compact tests}
+
+We now assume only that $g$ has unit mass and satisfies
+\[
+\int(f-xf')\,dg+Q(g;f)=0
+\]
+on compactly supported smooth tests in $(0,\infty)$ with finite absolute collision
+integrals. We show that the preceding uniqueness applies. Use the actual smallest and
+largest powers in $K$, say $-c',d'$ (include 0), omitting a term of coefficient zero.
+If $c'>0$, choose a compact interval of positive measure with a test equal to the
+identity near it. Collisions with a sufficiently small partner have difference equal
+to that partner's size, so $\int_0^1 x^{1-c'}dg<\infty$. This also holds from mass if
+$c'=0$.
+
+Test next with $H(qx)-qx$ cut off at both ends by smooth rescalings on
+$[\epsilon,2\epsilon]$ and $[R,2R]$. Its first two derivatives stay bounded by the
+quadratic vanishing at zero and at most linear growth at infinity. The drift is
+dominated by $C x$ and the collision term for $x\le y$ by $C x^{1-c'}
+y^{d'}\min(y,1)$. Passing to the limit gives \eqref{eq:finite-motion} on the constant
+path.
+
+To obtain the estimates of Section~\ref{sec:finite} without presuming a solution,
+undo scaling with physical time $t=s^{1-\lambda}/(1-\lambda)$. The identities for
+$H(kx)$ hold classically. For negative degree the number proof is unchanged. For
+positive degree one can repeat \eqref{eq:truncated} with $R F(n,1/R)$ in place of
+$J_R$. These two quantities are comparable within the factor $1/H(1)$, the former
+increases with $R$, and on $x,y\ge R$ its collision loss is at least $R H(1)^2$. This
+gives \eqref{eq:truncated} up to a fixed constant.
+
+In physical time \eqref{eq:moment}--\eqref{eq:defect} follow by integrating from any
+positive starting time and then sending it to zero, using $F(g,ks)/(ks)\to1$. The
+smooth cutoff collision bounds and the positive-time estimates of
+Section~\ref{sec:finite} now apply. In particular the dilates solve \eqref{eq:weak}
+for compact smooth tests and extend to bounded Lipschitz tests vanishing at zero by
+pointwise approximation with a common Lipschitz bound (cut off near zero and infinity
+and smooth at a smaller scale). Thus the profile falls under the comparison already
+proved.
+
+\subsection{Absolute continuity of the finite-mass profile}
+
+Set $J(z)=\iint_{x<z<x+y}x K(x,y)\,dg_*(x)\,dg_*(y)$. Then
+\[
+  \begin{aligned}
+   \int_0^R J(z)\,dz
+   &\le \iint_{x\le R}x K(x,y)\min(y,R)\,dg_*(x)\,dg_*(y)\\
+   &\le 8 R^d M_{1-c}(g_*).
+  \end{aligned}
+\]
+Use \eqref{eq:kernel} on $x\le y$ with $y^d\min(y,R)\le R^d y$, and its reflection on
+$y\le x$ with $x^d\le R^d$. The moment is finite by \eqref{eq:moment} after
+rescaling.
+
+Testing stationarity with $x\psi(x)$ for compact smooth $\psi$ and integrating
+$\psi'$ from $x$ to $x+y$ now gives
+\[
+\int z^2\psi'(z)\,dg_*=\int J(z)\psi'(z)\,dz.
+\]
+The difference $z^2g_*(dz)-J(z)\,dz$ is a constant times Lebesgue measure since it annihilates
+every compact smooth function of integral zero. On $[R,2R]$ the average of the flux
+is $O(R^{d-1})$,
+and $R^{-1}\int_R^{2R} z^2\,dg_*\le 2\int_R^\infty z\,dg_*$.
+Both tend to zero by $d<1$ and finite mass. Hence
+$g_*(dz)=J(z)dz/z^2$.
+
+This completes the proof of Theorem~\ref{thm:B}.
+
+\section{Infinite mass, existence and the critical exponent}\label{sec:critical}
+
+In Sections~\ref{sec:critical}--\ref{sec:converse} we use the rate of
+Theorem~\ref{thm:C}. Write $A=F_p$, $B=F_{-p}$ for a single law. We will use the
+identity
+\begin{equation}\label{eq:loss}
+  -\partial_t F(n_t,k)=\kappa F(n_t,k)^2+A(n_t,k)B(n_t,k).
+\end{equation}
+
+\subsection{Regular variation of the initial data}
+
+If a positive measurable function $U$ is regularly varying of index $\alpha$ at
+infinity, meaning $U(rx)/U(r)\to x^\alpha$ for each $x>0$, the convergence is uniform
+on compact positive $x$ intervals. Here is a short proof. Write $b(t)=\log
+U(e^t)-\alpha t$. For every fixed $v$, $b(t+v)-b(t)\to0$. For any $t_n\to\infty$ and
+bounded shifts $s_n$, the sets of $v$ where this difference exceeds $\epsilon$ in
+modulus tend to zero in length on any fixed bounded interval, by dominated
+convergence of indicators. The same holds starting at $t_n+s_n$. Choose $v\in[0,1]$
+good in the first comparison with $v-s_n$ good in the second, using a fixed larger
+interval for the latter. Then $|b(t_n+s_n)-b(t_n)|\le2\epsilon$. This proves
+uniformity.
+
+Iterating the ratio at 2 and using uniformity on $[1,2]$ gives for each $\epsilon>0$
+\[
+  C^{-1}x^{\alpha-\epsilon}\le U(rx)/U(r)\le C x^{\alpha+\epsilon}
+   \quad(x\ge1,\ r\ge r_0).
+\]
+For $0<x\le1$ with $rx\ge r_0$ invert these inequalities. The same facts at zero
+follow by reciprocation of the argument.
+
+If the density is regularly varying of index $-1-\theta$, substitution
+$x=Ry$ and these bounds give
+\[
+ U(R)=n_0((R,\infty))\sim R n_0(R)/\theta
+\]
+by dominated convergence. For a regularly varying tail of
+index $-\theta$,
+\[
+  \Phi(k)=k\int_0^\infty e^{-kx}U(x)\,dx
+        \sim \Gamma(1-\theta)U(1/k).
+\]
+Use Tonelli, then substitute $y=kx$, taking $\epsilon<1-\theta$. The part below fixed
+$r_0$ is $O(k)=o(U(1/k))$ since $\int_0^{r_0}U<\infty$. This proves the stated
+interpretations of \eqref{eq:rv}.
+
+The same dyadic bounds applied directly to \eqref{eq:rv} show $\Phi(k)/k\to\infty$.
+As $\Phi$ increases continuously and strictly from zero, $S(T)$ exists uniquely for
+large $T$ and tends to infinity. For $n_0(x)\sim C x^{-1-\theta}$ these two
+asymptotics give the scale in Theorem~\ref{thm:C}. In general \eqref{eq:rv} and
+monotonicity, by bracketing between fixed dilations of $S(T)$, give $S(uT)/S(T)\to
+u^{1/\theta}$.
+
+Conversely assume \eqref{eq:rv} and set $m_R=(D_{1/R})_\#n_0/\Phi(1/R)$. Its
+transforms tend to $q^\theta$. For every fixed $0<h<1<D$ the upper limits as
+$R\to\infty$ of mass below $h$ and number above $D$ are at most $h^{1-\theta}/H(1)$
+and $D^{-\theta}/H(1)$, respectively, by testing at $1/h$ and $1/D$. The weighted
+totals with weight $1\wedge x$ are bounded by $1/H(1)$.
+
+Thus along any diverging sequence the weighted laws are tight, and
+Section~\ref{sec:construction} gives their convergence to the correspondingly
+weighted measure with density before weighting $\theta
+x^{-1-\theta}/\Gamma(1-\theta)$. Its transform is $q^\theta$ by integration by parts.
+Evaluating the unweighted tail at 1, a continuity point, gives
+$U(R)/\Phi(1/R)\to1/\Gamma(1-\theta)$ and proves equivalence.
+
+\subsection{The exact existence condition}
+
+Put $D_0=\int_{[1,\infty)} x^p\,dn_0$. We show that a solution exists exactly when
+$D_0<\infty$, without needing \eqref{eq:rv}.
+
+\emph{Necessity.} Equation
+\eqref{eq:loss} at $k=1$ and positivity of $B$ on a short initial interval imply
+$\int_0^{t_0} A(n_t,1)\,dt<\infty$. In fact a continuous cutoff on a compact interval
+of positive initial measure gives a positive lower bound for $B$ by continuity. The
+identity follows by Tonelli from the nonnegative loss. Thus
+$D(t)=\int_{[1,\infty)}x^p\,dn_t$ is time-integrable there.
+
+Use smooth bounded increasing tests $\phi_m$ zero below $1$, equal to $x^p$ on
+$[2,m]$ and between 0 and $x^p$ elsewhere, with $m>2$. Such tests are obtained by
+multiplying by an increasing smooth cutoff from 1 to 2 and flattening the power after
+$m$ by progressively cutting its derivative to zero. For $x\le y$,
+$-\Delta\phi_m\le\phi_m(x)$, and $K\le C_\kappa (y/x)^p$. Consequently their loss is
+bounded above in the integral by $C_\kappa n_t([1,\infty))D(t)$, integrable since the
+first factor is locally bounded by the continuity assumption. Choose a positive time
+with $D(t)<\infty$ and integrate from zero. This bounds all $\int_2^m x^p\,dn_0$,
+proving necessity.
+
+\emph{Sufficiency.} Restrict $n_0$ to $[1/j,j]$ without normalization and use
+Section~\ref{sec:construction} with $K_j$ for $j\ge2\kappa+2$. Since
+$K_j\ge2\kappa+2$, testing with $H(kx)$ and letting $k\uparrow\infty$ gives
+\begin{equation}\label{eq:number}
+  F(n_t^j,k)\le\Phi(k),\qquad N(n_t^j)\le[(\kappa+1)t]^{-1}.
+\end{equation}
+These bounds hold for every solution as well. The first controls the upper number
+tail by $n_t([R,\infty))\le\Phi(1/R)/H(1)$. Moreover the $p$-weighted tail tends
+uniformly to zero. Indeed
+\[
+  \int_{[R,\infty)}x^p\,dn_t^j
+   \le C_p\int_0^{1/R}\Phi(k)k^{-1-p}\,dk\longrightarrow0 .
+\]
+For the inequality integrate on $0<kx<1$ for each $x\ge R$. For finiteness use
+$\int_0^1 H(kx) k^{-1-p}dk\le C_p(x\mathbf{1}_{x<1}+x^p\mathbf{1}_{x\ge1})$, obtained
+by splitting at $1/x$ when $x>1$. Small-size mass is bounded by the initial mass
+below twice the cutoff as in Section~\ref{sec:finite}. Thus $(1\wedge x)n_t^j$ are
+uniformly tight and bounded.
+
+At fixed $k$, $A(n_t^j,k)$ is bounded by these estimates. Also
+\begin{equation}\label{eq:interpolation}
+  B(n_t^j,k)\le k^p F(n_t^j,k)^{1-p} N(n_t^j)^p
+\end{equation}
+by $x^{-p}H(kx)^p\le k^p$ and H\"older's inequality. The full
+loss bounds the clipped one by $C_k(1+t^{-p})$ on bounded time
+intervals, which gives equicontinuity up to time zero. Section~\ref{sec:construction} gives a
+limiting path with the initial datum.
+
+For the collision limit, at $x\le y$ the Lipschitz bound is $C_f x^{1-p}y^p$, and for
+smooth tests it can be replaced by $C_f x^{1-p} y^p\min(y,1)$ when $x\le1$. For $1\le
+x\le y$ use boundedness of the test and $K\le C_\kappa y^p$.
+
+On compact positive-time intervals the small-$x$ cost tends to zero by the number
+bound and the large-$y$ cost by the $p$-tail estimate. For smooth tests the integral
+is $O_f(1+t^{-p})$ on bounded time intervals, using $\int_0^1 x^{1-p}dn\le
+N^p(\int_0^1 x\,dn)^{1-p}$. This proves \eqref{eq:weak} and sufficiency. The same
+size estimates hold for arbitrary solutions by \eqref{eq:number} and the vanishing
+small mass bound.
+
+If $D_0<\infty$ then $\Phi(k)=o(k^p)$ by dominated convergence, separately below and
+above size 1. Thus \eqref{eq:rv} with $\theta<p$ is impossible for solutions. If
+$\theta>p$, the integral of $\Phi(k)k^{-1-p}$ at zero converges by the dyadic bounds,
+giving $D_0<\infty$.
+
+\subsection{The number balance and bounded Borel tests}
+
+On positive-time intervals we may use bounded Borel tests in \eqref{eq:weak}. Indeed
+letting $k\uparrow\infty$ in the integrated \eqref{eq:loss} gives
+\begin{equation}\label{eq:balance}
+  N(u)-N(v)=\int_u^v(\kappa N^2+M_p M_{-p})\,dt
+             =\frac12\int_u^v\iint K\,dn_t\,dn_t\,dt .
+\end{equation}
+Thus the integrated collision operator defines a finite signed measure by pushing
+forward to $x+y,x,y$. Equality against all $H(kx)$ identifies it with the difference
+of endpoint measures by Section~\ref{sec:construction}. Measurability follows by
+approximating indicators of open sets from below by continuous functions, then taking
+bounded monotone limits and truncating nonnegative integrands.
+
+In particular $M_{-p}$ is nonincreasing by testing with $\min(x^{-p},m)$ and passing
+to the limit. It is finite at each positive time on intervals with a positive lower
+bound for $M_p$ extending a little into the past, by \eqref{eq:balance}.
+
+\subsection{Loss of the number scale at the critical exponent}
+
+Suppose $\theta=p$. The pure critical power fails the moment
+condition. To see what happens for integrable corrections, assume
+\eqref{eq:rv} at $\theta=p$ and $D_0<\infty$. Take $R=S(T)$ and put
+\[
+  G_R(t)=\int (x^p-R^p)_+\,dn_t.
+\]
+For $x\le y$, writing $\phi(x)=(x^p-R^p)_+$, we have
+\[
+  K(-\Delta\phi)\le C_\kappa\mathbf{1}_{\{x>R\}}\phi(y).
+\]
+Indeed $(y/x)^p\phi(x)\le\phi(y)$ if $x>R$. Equation \eqref{eq:weak} applies to
+$\phi$ away from time zero by clipping its values. The absolute collision differences
+of the clipped tests are at most $2x^p$ since $(x+y)^p-y^p\le x^p$ and the
+positive-part and clipping maps are unit Lipschitz. Hence $C_\kappa y^p$ dominates
+the integrand for $x\le y$.
+
+By symmetry and the preceding estimate,
+$G_R'(t)\ge-C_\kappa n_t((R,\infty))G_R(t)$ at almost every positive
+time. At time zero $G_R$ is continuous by the uniform $p$-tail estimate.
+Using \eqref{eq:number} we obtain
+\begin{equation}\label{eq:persistence}
+  G_R(t)\ge \exp(-C_\kappa t\Phi(1/R)) G_R(0)\qquad(0\le t\le T),
+\end{equation}
+enlarging $C_\kappa$ to absorb $H(1)^{-1}$.
+
+In fact, $G_R(0)/(R^p\Phi(1/R))\to\infty$. To see this directly from \eqref{eq:rv},
+consider the integral
+$\int_0^{1/R}\Phi(k)k^{-1-p}\,dk$. Dividing by $R^p\Phi(1/R)$ and integrating first
+over $u=kR\in[\epsilon,1]$ gives a lower limit at least $\int_\epsilon^1 du/u$ for
+every $\epsilon>0$.
+
+On the other hand, the contribution of $x\le2R$ to the integral is at most $C
+R^{p-1}\int_0^{2R}x\,dn_0\le C R^p\Phi(1/R)$ by the positive minimum of $L$ on
+$[0,2]$. For $x>2R$ it is at most $C_p G_R(0)$ by $x^p\le(1-2^{-p})^{-1}\phi(x)$.
+This proves the divergence.
+
+Fix $B_0>1$. On $[T/2,T]$, inequality \eqref{eq:persistence} gives $M_p\ge c_\kappa G_R(0)$, and we also have
+$M_{-p}\ge (B_0R)^{-p}\bigl(N-\Phi(1/(B_0R))/H(1)\bigr)$. Put $a_T=\Phi(1/(B_0R))/H(1)$. By
+\eqref{eq:balance},
+\[
+ \frac{d}{dt}(N-a_T)_+\le
+ -\frac{c_\kappa G_R(0)}{(B_0R)^p}(N-a_T)_+
+\]
+almost everywhere on this interval. Integrating and using
+\eqref{eq:number} at $T/2$ gives
+\[
+  T N(T)\le \frac{T\Phi(1/(B_0R))}{H(1)}
+     +\frac{2}{\kappa+1}\exp\!\left(-\frac{c_\kappa T G_R(0)}{2(B_0R)^p}\right).
+\]
+The exponential tends to zero because $T\Phi(1/R)=1$. The first term tends to
+$B_0^{-p}/H(1)$. Sending $B_0$ to infinity proves the assertion. The logarithmically
+corrected example of Theorem~\ref{thm:C} has finite $D_0$ by the integral of
+$1/(x\log^2 x)$, whereas the pure critical power does not.
+
+There is also no nonzero self-similar solution $r^{-1}(D_{r^{1/\theta}})_\#g$ with
+$0<\theta\le p$. Starting at time one, necessity gives $F(g,q)=o(q^p)$ at zero. Since
+$F(n_r,k)=r^{-1}F(g,kr^{1/\theta})$ decreases with $r$ by \eqref{eq:loss},
+$F(g,q)/q^\theta$ must be nonincreasing in $q$. Its limit at zero would be zero,
+forcing $g=0$.
+
+\section{The entrance condition above the threshold}\label{sec:entrance}
+
+\subsection{Rescaled limits and tightness of the number laws}
+
+We turn to attraction for $\theta>p$. Throughout the remainder
+of the proof of Theorem~\ref{thm:C} let $p<\theta<1$. For small $k$
+and all $t\ge0$ we have
+\[
+  A(n_t,k)\le C k^{-p}\Phi(k).
+\]
+Below $1/k$ this is immediate. On $[2^j/k,2^{j+1}/k]$ use the number bound
+$\Phi(2^{-j}k)/H(1)$ and the dyadic estimate with any $\epsilon<\theta-p$. By
+\eqref{eq:loss}--\eqref{eq:interpolation}, integration at fixed frequency gives
+\begin{equation}\label{eq:entrance-loss}
+  0\le1-F(n_t,k)/\Phi(k)
+    \le C\{t\Phi(k)+(t\Phi(k))^{1-p}\}.
+\end{equation}
+Here the mixed loss is bounded by $C\Phi(k)^{2-p}t^{-p}$.
+
+Consider $T\to\infty$ and $\nu_r^{(T)}=T(D_{1/S(T)})_\# n_{Tr}$, $r>0$. By
+homogeneity of degree zero these solve \eqref{eq:weak}. On any compact positive $r$
+interval, $N\le[(\kappa+1)r]^{-1}$ and for each $q>0$,
+\[
+ F(\nu_r^{(T)},q)\le T\Phi(q/S(T))\to q^\theta.
+\]
+More precisely, the right side is at most
+$C_\epsilon q^{\theta-\epsilon}$ for $q\le1$ and large $T$. This gives uniform
+smallness of number and $p$-moment tails at infinity by dyadic summation.
+
+At zero the number bound suffices for tightness of the weighted laws $(1\wedge
+x)\nu_r^{(T)}$. For fixed $q$, $A$ and $B$ are uniformly bounded by the same tails
+and \eqref{eq:interpolation}, giving time equicontinuity of $F$. The compactness
+argument and the positive-time cutoff estimates of Section~\ref{sec:critical} give a
+limiting weak path $\nu_r$ on $0<r<\infty$. In particular, the transforms converge
+and
+\begin{equation}\label{eq:limit-bounds}
+  \begin{split}
+   N(\nu_r)&\le[(\kappa+1)r]^{-1},\qquad F(\nu_r,q)\le q^\theta,\\
+   1-F(\nu_r,q)/q^\theta
+   &\le C\{r q^\theta+(r q^\theta)^{1-p}\}.
+   \end{split}
+\end{equation}
+The last inequality follows from \eqref{eq:entrance-loss}, with $k=q/S(T)$ before
+passing to the limit.
+
+The convergence along this subsequence holds even for the unweighted number measures
+on compact positive $r$ intervals. To see this, enlarge the interval a little to the
+left. By \eqref{eq:limit-bounds} one fixed small $q$ gives $F(\nu_r,q)\ge q^\theta/2$
+throughout the enlarged interval and hence a uniform positive bound for approximants
+for large $T$. The part of $F$ from $x<h$ is at most $qh N$. Thus $M_p$ has a uniform
+positive lower bound there by taking $h>0$ small. Equation \eqref{eq:balance} and
+monotonicity of $M_{-p}$ give a uniform bound for $M_{-p}$ on the original interval.
+Number below $h$ is then $O(h^p)$. This excludes an invisible atom at zero.
+
+\subsection{Entire paths and the two weighted transforms}
+
+Set $r=e^{\theta\tau}$ and $g_\tau=r(D_{e^{-\tau}})_\#\nu_r$. This gives entire
+paths, defined for all $\tau\in\mathbb R$. At each time use $F,A,B$ for their own
+transforms. We have
+\begin{equation}\label{eq:tail-motion}
+  \begin{aligned}
+   \mathcal{D} F&=\theta(F-\kappa F^2-AB),\\
+   \mathcal{D} A&=(\theta-p)A+\theta Q(g_\tau;x^p H(qx)),\\
+   N&\le1/(\kappa+1),\qquad F\le q^\theta,\\
+   1-F/q^\theta&=O(q^{\theta(1-p)})\quad(q\downarrow0).
+   \end{aligned}
+\end{equation}
+All asymptotic bounds for these paths are uniform in time.
+
+The second equation follows along characteristics by clipping the test at large
+values. Its derivative is bounded by $C_p x^{p-1}$, so for $x\le y$ the absolute
+difference is bounded by $C_p x^p$, also after clipping. Multiplication by $K$ costs
+at most $C_{\kappa,p} y^p$ and $N,M_p$ are locally bounded. The test is Lipschitz for
+fixed frequency since $H(qx)$ vanishes linearly at zero. This proves the integrated
+identity including the effect of rescaling. Along characteristics the derivatives in
+\eqref{eq:tail-motion} can be taken almost everywhere.
+
+Let $\ell=\min(\theta,1-p)$. The estimates needed at zero are
+\begin{equation}\label{eq:weighted}
+  c q^{\theta-p}\le A\le C q^{\theta-p},\qquad
+   B\le C_\delta q^{p+\delta}\quad (0<\delta<\ell,\ 0<q\le1).
+\end{equation}
+Indeed $g_\tau([R,\infty))$ is bounded by $C\min(1,R^{-\theta})$. For $A$ use the
+argument before \eqref{eq:entrance-loss} with $q^\theta$ as envelope. For $B$, below
+1 the number bound gives $O(q)$, from 1 to $1/q$ each dyadic shell at size $R$
+contributes at most $C q R^{1-p-\theta}$, and above $1/q$ the total is
+$O(q^{p+\theta})$. This gives \eqref{eq:weighted} even at the logarithmic transition
+$\theta=1-p$.
+
+For the lower bound, the contribution to $F$ below $1/(Jq)$ is at most $F(Jq)/(J
+H(1))\le J^{\theta-1}q^\theta/H(1)$. Choose $J$ large and use $F\ge q^\theta/2$ for
+small $q$. The remaining contribution gives $A\ge c q^{\theta-p}$ there, and
+monotonicity extends the bound to 1. At $q\ge1$, $A$ is bounded above and below by
+positive constants, by number and upper tails, and $B\le q^p N$.
+
+\subsection{Cancellation between two paths at small frequency}
+
+The cancellation in the next argument is essential when $\theta$ is close to $p$. For
+an entire path, along the characteristic through $(\tau,q)$ put
+$\tau_z=\tau+\log(z/q)$. By \eqref{eq:tail-motion},
+\begin{equation}\label{eq:entrance}
+  1-\frac{F(\tau,q)}{q^\theta}
+   =\theta\int_0^q
+    \frac{\kappa F^2+AB}{z^\theta}(\tau_z,z)\,\frac{dz}{z}.
+\end{equation}
+The notation means evaluation of the numerator at $(\tau_z,z)$. In particular
+\eqref{eq:weighted} shows $F=q^\theta+O(q^{\theta+\delta})$ for every
+$0<\delta<\ell$.
+
+For differences $h,h_{\pm p}$ we claim
+\begin{equation}\label{eq:cancellation}
+  \begin{split}
+   h&=O_\epsilon(q^{\theta+1-p-\epsilon}),\\
+   h_p&=O_\epsilon(q^{\min(1,\theta+1-2p)-\epsilon}),\\
+   h_{-p}&=O_\epsilon(q^{1-\epsilon})
+   \end{split}
+\end{equation}
+for every sufficiently small $\epsilon>0$. To prove this, we iterate the
+small-frequency estimate. Suppose $h=O(q^{\theta+s})$ for every $0<s<R$, starting
+with $R=\ell$. Then $h'=O(q^{\theta+s-1})$ for the same open range. Indeed $|q^j
+\partial_q^j h|\le C_j q^\theta$ for each integer $j\ge1$ because $z^j e^{-z}\le C_j
+H(z)$.
+
+Choose $s<s'<R$ and an integer $j\ge2$ with $(1-1/j)s'>s$. Interpolate the derivative
+at $q$ by values at $q+m\Delta$, $0\le m<j$, $\Delta=q^{1+s'/j}$. The errors are
+bounded by $C_j\Delta^{j-1}\sup |h^{(j)}|$ and the interpolated derivative by
+$C_j\Delta^{-1}\sup |h|$ on this interval. These bounds follow by applying the
+derivative of the interpolation polynomial to Taylor's formula through degree $j-1$,
+whose fixed-node coefficients after dividing by $\Delta$ are constants. Both are
+$O(q^{\theta-1+(1-1/j)s'})$.
+
+For any $0<s<R$ and any small $\epsilon>0$ this implies
+\begin{equation}\label{eq:fractional}
+  h_{\pm p}=O_\epsilon(q^{\min(1,\theta+s\mp p)-\epsilon}).
+\end{equation}
+For the minus sign use the first representation in Section~\ref{sec:sign}. For the
+plus sign use
+\[
+  \frac{\Gamma(1-p)}p h_p(q)
+     =\int_0^\infty [h(q)+h(z)-h(q+z)]z^{-1-p}\,dz .
+\]
+The integrand in brackets is the transform of $H(qx)H(zx)$ against the difference.
+Integration by parts in $z$ gives the coefficient and Tonelli applies to each
+positive input.
+
+To verify \eqref{eq:fractional}, put $b_0=\theta+s>p$. For the negative power the
+part $z<q$ costs $O(q^{b_0+p})$. For the positive power on $z<q$ use $|h(z)|+Cz
+q^{b_0-1}$, costing $O(q^{b_0-p})$. For $q<z<1$, $|h(q+z)-h(z)|\le C q z^{b_0-1}$
+with enlarged constant up to size 2. The extra $h(q)$ in the plus representation
+costs $O(q^{b_0-p})$ on $z>q$. For $z>1$ the difference costs $Cq/z$ before weighting
+by the kernels since $z|h'(z)|\le C N_{\mathrm{sum}}$, with $N_{\mathrm{sum}}$ the
+sum of the two numbers. The possible logarithm at an equality of powers is absorbed
+by $\epsilon$.
+
+Subtract \eqref{eq:entrance} for the two paths. The difference of the numerators is
+$2\kappa\bar{F} h+\bar{A} h_{-p}+\bar{B} h_p$.
+After division by $z^\theta$, \eqref{eq:weighted} and \eqref{eq:fractional} give
+every power strictly below the minimum of
+\[
+  \theta+R,\quad 1-p,\quad \theta+R,\quad
+   1+p+\ell-\theta,\quad \ell+R.
+\]
+Indeed one lets $s\uparrow R$, $\delta\uparrow \ell$ and $\epsilon\downarrow0$ in
+these bounds. The minimum is $\min(1-p,\ell+R)$, since $\ell\le\theta$ and
+$1+p+\ell-\theta\ge1-p$. Integration against $dz/z$ retains all positive powers below
+this minimum. Thus one can replace $R$ by $\min(1-p,\ell+R)$ until $R=1-p$, in at
+most $\lceil(1-p)/\ell\rceil$ steps. Using \eqref{eq:fractional} once more proves
+\eqref{eq:cancellation}.
+
+\section{Contraction for fat-tailed profiles}\label{sec:tail-energy}
+
+\subsection{The energy inequality}
+
+For two entire paths let $h_i$ and $h$ again denote differences as in
+Section~\ref{sec:finite-energy}. Keep $P=\bar{F}$ and now write $A=\bar{F}_p$,
+$B=\bar{F}_{-p}$ for the means. For $x\le y$ put $z=(y/x)^p\ge1$. Then
+$K/(1+z)\le\kappa+1$ since $2\kappa/(1+z)\le\kappa$ and $(z+1/z)/(1+z)\le1$. Applying
+\eqref{eq:cost} with $d=p$ gives $Q(g;x^p H(qx))\ge-(\kappa+1)F F_p$ for each law.
+Consequently
+\[
+  \begin{aligned}
+   \mathcal{D} A&\ge(\theta-p)A-2\theta(\kappa+1)P A,\\
+   \mathcal{D} h&=\theta[(1-2\kappa P)h-A h_{-p}-B h_p].
+  \end{aligned}
+\]
+Take $k=2-p$ and $E=q^{-k} h^2/A$. The product rule, with $\kappa\ge1$, gives
+\begin{equation}\label{eq:tail-energy}
+  \mathcal{D} E\le -(2-2p-\theta) E
+         -2\theta q^{-k}\left(h h_{-p}+\frac BA h h_p\right).
+\end{equation}
+The discarded term is $-2\theta(\kappa-1)P E$. The constant $2-2p-\theta$ is strictly
+positive.
+
+For $h h_{-p}$ in \eqref{eq:sign} take $W=q^{-k}$, so $m=1$. For $h h_p$ take
+$W=q^{-k} B/A$, so $m=1-(\epsilon_{-p}-\epsilon_p)/2\in[1/2,1]$ by the slope
+observation in Section~\ref{sec:sign}. In either case $m_0=1/2$ suffices since
+$p\le1/3$.
+
+\subsection{Endpoint estimates and contraction}
+
+We check the endpoints explicitly. At zero, with arbitrarily small losses in the
+exponents, the energy and the two squares $f^2$ of Section~\ref{sec:sign} are bounded
+by powers with respective exponents
+\[
+  \theta,\quad 2\theta,\quad
+   4p-2+\ell-\theta+2\min(1,\theta+1-2p).
+\]
+These follow by substituting \eqref{eq:weighted} and \eqref{eq:cancellation}. The
+last exponent is $\theta+\ell$ for $\theta\le2p$ and $4p+\ell-\theta>0$ otherwise,
+using either value of $\ell$. Indeed, for $\ell=\theta$ the latter exponent is $4p$,
+and for $\ell=1-p$ it is $1+3p-\theta$.
+
+At infinity $h,h_p$ are bounded, $A$ is bounded below and $B=O(q^p)$. The three
+exponents there are at most $-k$, $2p-2$, $3p-2$, respectively. These are strictly
+negative.
+
+The proof of \eqref{eq:sign} bounds the absolute integral of each retained product by
+a constant times $\|f\|_1^2+\|f\|_2^2$, uniformly here. Thus the characteristic
+integration used for \eqref{eq:sum-energy} applies to \eqref{eq:tail-energy}. With
+$\mathcal{H}=\int E\,dq/q$ it gives
+\[
+  \mathcal{H}(v)\le e^{-(2-2p-\theta)(v-u)}\mathcal{H}(u)\qquad(u<v).
+\]
+Uniform boundedness for $u\to-\infty$ identifies the two laws. Every time translate
+satisfies the same hypotheses, so each path is constant. Compactness in
+Section~\ref{sec:entrance} now gives \eqref{eq:convergence} along the full time axis.
+The limiting weak evolution proves existence of a
+self-similar profile, with the asserted normalization by
+\eqref{eq:tail-motion}. For each admissible $\theta$ the class of
+initial laws is nonempty. For instance,
+$n_0(dx)=\theta x^{-1-\theta}\,dx/\Gamma(1-\theta)$ has
+$\Phi(k)=k^\theta$ and finite $D_0$.
+
+\subsection{Uniqueness under the tail normalization}
+
+To check uniqueness, take any other self-similar evolution with $F(g,q)\sim
+q^\theta$. Its time-one law has finite $(1\wedge x)g$ by the finite transform.
+Applying \eqref{eq:convergence} to this law as initial data, the sequence at elapsed
+time $T$ is
+\[
+  \frac{T}{1+T}(D_{(1+T)^{1/\theta}/S(T)})_\#g .
+\]
+Here $S(T)\sim T^{1/\theta}$ and $g$ has finite number by \eqref{eq:number} applied
+at positive elapsed time and self-similarity. Hence the limit is $g$ itself. This
+proves uniqueness without any stationary uniqueness input.
+
+\section{The pointwise density tail}\label{sec:density}
+
+\subsection{Truncated mass and the flux identity}
+
+Write $g=g_*$, $U(z)=\int_{(0,z]}x\,dg$. First
+\begin{equation}\label{eq:truncated-mass}
+  U(z)\sim\frac{\theta}{(1-\theta)\Gamma(1-\theta)} z^{1-\theta}.
+\end{equation}
+To prove this directly, take $m_R=R^\theta(D_{1/R})_\#g$. Its transforms tend to
+$q^\theta$ as $R\to\infty$ and are bounded by $q^\theta$ by \eqref{eq:tail-motion}.
+The number above $D$ is at most $C D^{-\theta}$ and mass below $h$ at most $C
+h^{1-\theta}$ by testing at $1/D$ and $1/h$. Section~\ref{sec:construction} gives
+convergence for $(1\wedge x)m_R$ by uniqueness. The limit before weighting is $\theta
+x^{-1-\theta}dx/\Gamma(1-\theta)$, whose transform is $q^\theta$ by integration by
+parts. Integrating $x$ up to 1, a continuity point, gives \eqref{eq:truncated-mass}.
+
+The profile has finite $N,M_p,M_{-p}$ by
+Sections~\ref{sec:critical}--\ref{sec:entrance} and self-similarity. Differentiating
+the solution at $r=1$ on smooth compact tests gives
+\[
+\int (x f'-\theta f)\,dg=\theta Q(g;f).
+\]
+The right side is continuous under dilation by dominated convergence, since $\iint
+K\,dg\,dg<\infty$. With $f=x\psi(x)$ set
+\[
+  J(z)=\iint_{x<z<x+y} x K(x,y)\,dg(x)\,dg(y).
+\]
+Symmetry and integration of $\psi'$ give
+\[
+\int x^2\psi'\,dg+(1-\theta)\int x\psi\,dg=\theta\int J\psi'\,dz.
+\]
+This is absolutely justified since on a bounded $z$ interval $x$ is bounded and
+$\iint K\,dg\,dg<\infty$. Thus
+\begin{equation}\label{eq:flux}
+  z^2 g(dz)=[(1-\theta)U(z)+\theta J(z)]\,dz.
+\end{equation}
+Indeed the difference first annihilates all derivatives of compact smooth functions,
+hence all compact smooth functions of integral zero by taking primitives, so is a
+constant times Lebesgue measure. Its average on $(0,h)$ tends to zero since
+$U(h)\to0$, $\int_0^h x^2dg\le h U(h)$ and $J(z)\le z\iint K\,dg\,dg$. This proves
+\eqref{eq:flux}.
+
+The law now has a density, so the hyperplanes at the boundaries in $J$ have zero
+product measure. Dominated convergence on compact $z$ intervals gives continuity of
+$J$ and hence a continuous version of the density in \eqref{eq:flux}.
+
+\subsection{A bound on the flux near the upper endpoint}
+
+It remains to show $J(z)=o(z^{1-\theta})$. For $x\le z/2$ one needs $y>z/2$, so $K\le
+C(y/x)^p$. The contribution is at most
+\[
+  C \left(\int_{x\le z} x^{1-p}\,dg\right) z^{p-\theta}
+     =o(z^{1-\theta})
+\]
+by the dyadic $p$-tail bound and dominated convergence after dividing the integral by
+$z^{1-p}$ against the finite number law. For $z/2<x<z$ and $y>z$ the same estimate
+applies.
+
+On the remaining part, $K\le C z^p y^{-p}$. Write $V(x)=x^2g(x)$ for the continuous
+function. This part is bounded by
+\[
+  \begin{aligned}
+   &C z^{p-1}\sup_{z/2\le x\le z} V(x)
+       \int_0^{z/2}\int_{r<y\le z} y^{-p}\,dg(y)\,dr\\
+   &\qquad\le C z^{p-1}\sup_{z/2\le x\le z} V(x)
+       \int_{y\le z} y^{1-p}\,dg(y).
+  \end{aligned}
+\]
+The coefficient of the supremum tends to zero by the same dominated convergence
+argument.
+
+Divide \eqref{eq:flux} by $z^{1-\theta}$. For sufficiently large $Z$ the resulting
+function $V(z)/z^{1-\theta}$ for $z\ge Z$ is bounded by a fixed constant plus half
+its supremum on $[z/2,z]$. Taking suprema on $[Z/2,L]$ and using the finite bound on
+$[Z/2,Z]$ gives a bound independent of $L$. The last contribution to $J$ is therefore
+also $o(z^{1-\theta})$. Equations \eqref{eq:truncated-mass}--\eqref{eq:flux} give the
+claimed pointwise limit
+\[
+\lim_{z\to\infty}z^{1+\theta}g(z)=\frac{\theta}{\Gamma(1-\theta)}.
+\]
+
+\section{Converse for the domain of attraction}\label{sec:converse}
+
+Suppose $p<\theta<1$ and a solution in the infinite-mass weak class, with no regular
+variation assumed, satisfies
+\[
+  t(D_{1/b(t)})_\# n_t\longrightarrow g_*
+\]
+narrowly for some positive sizes $b(t)$. Write $g=g_*$ and $F_*(q)=F(g,q)$. We prove
+that \eqref{eq:rv} holds and $b(t)/S(t)\to1$. This also identifies the normalization
+among all spatial rescalings with the same limit.
+
+\subsection{The limiting evolution fixes the ratios of scales}
+
+First replace $b(t)$ at late times by the continuous scale $B(t)$ determined by
+$tF(n_t,1/B(t))=F_*(1)$. Indeed $tN(t)\to N(g)> F_*(1)>0$, and strict increase and
+continuity of $F$ in frequency give a unique solution. Continuity in time follows by
+bracketing the root between fixed frequencies. Also $B(t)/b(t)\to1$ by bracketing the
+root with $(1\pm\epsilon)/b(t)$ in frequency, since $F_*$ increases strictly. The
+narrow convergence persists by tightness and uniform continuity on compact intervals.
+
+For $t_j\to\infty$ and $u_j\to1$ with $u_j>0$, \eqref{eq:loss} and \eqref{eq:balance}
+give
+\[
+  t_j\left|F(n_{u_jt_j},1/B(t_j))-F(n_{t_j},1/B(t_j))\right|
+   \le t_j|N(u_jt_j)-N(t_j)|\to0 .
+\]
+The transform of the normalized law at time $u_jt_j$ evaluated at $B(u_jt_j)/B(t_j)$
+therefore tends to $F_*(1)$. By monotonicity and convergence at fixed frequencies
+this forces $B(u_jt_j)/B(t_j)\to1$.
+
+Consequently along any $T_j\to\infty$ we can extract a subsequence for which
+$B(uT_j)/B(T_j)$ tends locally uniformly on $0<u<\infty$ to a continuous positive
+$b_0(u)$ with $b_0(1)=1$. In detail the preceding sequential assertion says the
+logarithms of the ratios are equicontinuous at late times on each compact positive
+interval. Otherwise there would be pairs of arguments approaching each other with
+quotient tending to 1 while their log scale ratios stayed separated. Subdivide a
+compact interval containing 1 into finitely many short pieces for boundedness, then
+extract on a countable dense set and use equicontinuity.
+
+The solutions $\nu^{(j)}_u=T_j(D_{1/B(T_j)})_\#n_{T_j u}$ thus converge narrowly at
+each $u$ to
+$\nu_u=u^{-1}(D_{b_0(u)})_\#g$. To pass the collision integrals, observe that
+\[
+  \frac12\iint K\,d\nu_u\,d\nu_u
+     =u^{-2}(\kappa N(g)^2+M_p(g)M_{-p}(g))=u^{-2}N(g).
+\]
+The last equality follows from \eqref{eq:balance} for the already constructed
+self-similar solution. By \eqref{eq:balance} for $\nu^{(j)}$, the integrals of the
+total collision rates over each compact time interval converge to exactly the
+integral on the right, by their endpoint numbers.
+
+For a continuous compact cutoff in the two sizes, convergence follows from narrow
+convergence and local boundedness of the numbers. Subtract the cutoff integrals
+from the total rates. By nonnegativity,
+as the cutoffs increase to one the upper limit of the omitted integral
+tends to zero. This passes \eqref{eq:loss} to $\nu_u$ without
+assuming uniform moment convergence.
+
+Put $L_*(z)=\kappa F_*(z)^2+F_p(g,z)F_{-p}(g,z)$. The limiting equation is
+\[
+  \frac{d}{du}\big[u^{-1}F_*(q b_0(u))\big]=-u^{-2} L_*(q b_0(u)).
+\]
+The right side is continuous and $F_*'(z)>0$, so $b_0$ is
+differentiable. Multiplication by $u^2$ gives, for $z=q b_0(u)$,
+\[
+ \frac{u b_0'(u)}{b_0(u)}\, z F_*'(z)=F_*(z)-L_*(z).
+\]
+From
+\eqref{eq:tail-motion} on the constant path $zF_*'(z)=\theta(F_*(z)-L_*(z))$.
+Substitution gives $u b_0'(u)=b_0(u)/\theta$. Thus $b_0(u)=u^{1/\theta}$ for every
+subsequential limit. This proves regular variation of $B$ with index $1/\theta$.
+
+\subsection{Recovery of the initial transform}
+
+We need uniform control down to the original initial time. For all sufficiently large
+$t$,
+\begin{equation}\label{eq:converse-moment}
+  M_p(n_t)\le C B(t)^p/t.
+\end{equation}
+Indeed $M_p(n_t)$ is nonincreasing by the subadditive bounded tests $\min(x^p,m)$ in
+the Borel extension of \eqref{eq:weak}. It is finite at positive times by
+Section~\ref{sec:critical}. For $t/2\le v\le t$ a fixed compact interval of positive
+limiting number gives $M_{-p}(n_v)\ge c B(t)^{-p}/t$, by the locally uniform scale
+bounds just proved. Hence \eqref{eq:balance} and $N(t/2)\le C/t$ imply
+\eqref{eq:converse-moment}.
+
+For fixed $q>0$ write $k=q/B(T)$, $Y(u)=T F(n_{Tu},k)$. From \eqref{eq:loss} and
+\eqref{eq:interpolation},
+\[
+  \begin{aligned}
+   0\le-Y'(u)&\le \kappa Y^2+\beta_T(u)Y^{1-p},\\
+   \beta_T(u)&=C T^{1+p} k^p F_p(n_{Tu},k)(Tu)^{-p}.
+  \end{aligned}
+\]
+For some $\alpha>0$, uniformly for $0<h<1$,
+\begin{equation}\label{eq:backward}
+  \int_0^h \beta_T(u)\,du
+   \le C_q (T/B(T))^p+C_q h^\alpha .
+\end{equation}
+Indeed on $0\le t\le t_0$ and $k\le1$, $F_p(n_t,k)\le C_{t_0}$ by the bounds of
+Section~\ref{sec:critical}. Its contribution is at most
+$C(Tk)^p\int_0^{t_0}t^{-p}dt$.
+
+Choose $t_0$ large enough for \eqref{eq:converse-moment} and the dyadic bounds of
+Section~\ref{sec:critical} for $B$. For $t_0\le t\le hT$ use $B(t)/B(T)\le
+C(t/T)^{1/\theta-\epsilon}$ with $\alpha=p(1/\theta-\epsilon-1)>0$. The remaining
+integral is at most $C_q\int_0^h v^{\alpha-1}dv$. Also $T/B(T)\to0$.
+
+For each fixed $h>0$ we have $Y(h)\to h^{-1}F_*(q h^{1/\theta})$, which tends to
+$q^\theta$ as $h\downarrow0$. Take $D=4(1+q^\theta)$. For all small fixed $h$ and
+then large $T$, $Y(h)<D/2$. Integrate backwards while $Y\le D$. The increase is at
+most
+$\kappa D^2 h+D^{1-p}\int_0^h\beta_T$. By \eqref{eq:backward} this is less than $D/2$
+for small $h$ and large $T$, excluding a first hit of $D$ all the way to zero.
+Sending $T\to\infty$ and then $h\downarrow0$ in the same bound gives
+\[
+  T\Phi(q/B(T))\longrightarrow q^\theta .
+\]
+Every sufficiently large size equals $B(T)$ for some late $T$, by continuity and
+divergence of $B$, and these $T$ necessarily tend to infinity with the size. Dividing
+by the assertion at $q=1$ proves \eqref{eq:rv} at every small frequency. Bracketing
+with $q=1\pm\epsilon$ in the last limit yields $B(T)/S(T)\to1$, as required.
+
+This proves the converse and completes the proof of Theorem~\ref{thm:C}.
+
+\section{Scope and obstructions}\label{sec:scope}
+
+\subsection{The larger-size exponent}
+
+In Theorem~\ref{thm:A}, take $\lambda=1/2$. The rate is
+$x/\sqrt{y}+y/\sqrt{x}$ and the initial mass above $R\ge e$ is
+$1/\log R$. At $k=(1+T/2)^{-2}$ the logarithm of the deficit
+$W=1-F/k$ can increase by at most $O(1+\log\log(e+T))$ up to time
+$T$. A persistent positive fraction of mass below a fixed multiple
+of $(1+t/2)^2$ would force an increase of order $\log T$.
+The doubling argument in Section~\ref{sec:construction} shows why
+a faster scale cannot restore tightness. The linear dependence on
+the larger size survives the restriction on the sum of the exponents.
+
+A strictly sublinear upper exponent excludes this example. The
+smooth dyadic example has zero collision rate for sufficiently
+different sizes. Thus neither argument decides global attraction
+for general strictly positive two-power kernels
+\[
+ x^a y^b+x^b y^a,\qquad -1<a+b<1,\qquad \max(a,b)<1,
+\]
+without an additive term $x^\lambda+y^\lambda$. This question
+remains open here beyond the cases covered above. In the mixed
+family the additive term supplies the local damping in
+\eqref{eq:polarization}. With the weight used in
+\eqref{eq:mixed-energy}, the local contribution left over is
+$-2[1-\gamma(1+\eta)]\bar{F}_\lambda E$. Removing the additive
+term removes the estimate on which that sign rests.
+
+For $x^\lambda+y^\lambda$ the choice $m=1$ in
+Lemma~\ref{lem:sign} requires $1-|\lambda|\ge|\lambda|$.
+This proof leaves $|\lambda|\in(1/2,1)$ open. For positive
+$\lambda>1/2$ the bound $2d\le1$ used in the small-frequency
+estimate also ceases to hold. We draw no general conclusion for
+ballistic or shear kernels.
+
+\subsection{The Brownian threshold}
+
+For an initial density of index $-\rho$, the cumulative number
+tail has index $1-\rho$. Hence $1<\rho<2$ gives infinite mass.
+If the \emph{cumulative} tail had index $-\rho$ in the same range,
+its integral at infinity would be finite. For the Brownian kernel
+the alternatives for initial number densities are as follows.
+In the two middle cases the displayed density is used on
+$[e,\infty)$ and vanishes below $e$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ll}
+\hline
+Density at infinity & Consequence in the weak class of Section~\ref{sec:intro}\\
+\hline
+Regular variation, $1<\rho<4/3$ & No solution\\
+$x^{-4/3}$ & No solution\\
+$x^{-4/3}(\log x)^{-2}$ & Global existence and $tN(t)\to0$\\
+Regular variation, $4/3<\rho<2$ & Attraction to the normalized profile\\
+\hline
+\end{tabular}
+\end{center}
+
+The two critical densities have collision moments
+$\int_e^\infty dx/x$ and $\int_e^\infty dx/(x\log^2 x)$,
+respectively. An initial layer cannot repair the first divergence.
+The bounded increasing tests in Section~\ref{sec:critical}
+recover the necessary initial moment from any positive interval
+of evolution. In the second case the excess $G_R(0)$ at $R=S(T)$
+is arbitrarily large compared with $R^p/T$. Only collisions of
+two particles above $R$ can decrease this excess.
+Estimate~\eqref{eq:persistence} preserves a fixed fraction until
+time $T$. The resulting large collision rate forces $TN(T)\to0$,
+regardless of any slowly varying correction to the spatial scale.
+
+Above the threshold the common leading term $q^\theta$ cancels
+between two limiting paths. The iteration in
+Section~\ref{sec:entrance} is needed even when $\theta-p$ is
+arbitrarily small. In the converse, convergence of total numbers
+determines the integrated collision rates before any convergence
+of the rescaled moments has been established. This is what allows
+the scale to be identified from the limiting evolution.
+
+The restriction $p\le1/3$ in the comparison comes from
+$(1-p)/2\ge p$ for the variable rate of the positive-power term.
+The restriction $\kappa\ge1$ gives the sign of the term
+$-2\theta(\kappa-1)P E$ in Section~\ref{sec:tail-energy}.
+The attraction and uniqueness problem for $p\in(1/3,1)$ or
+$\kappa<1$ remains open here for admissible rates. Failure of
+these estimates gives no counterexample in those ranges.
+
+\subsection{Scope of the exact checks}
+
+The companion program \texttt{verify.py} expands rational
+polynomial identities and checks affine inequalities on bounded
+parameter polygons. It intersects boundary lines in pairs and
+retains the feasible vertices. An affine function on a segment
+interpolates its endpoint values, so its extrema on a polygon
+are attained at vertices. The region $\theta\ge1-p$,
+$\theta\le2p$, $p\le1/3$ reduces to the single point
+$(p,\theta)=(1/3,2/3)$. Open margins are factored into positive
+parameters.
+
+The six groups cover collision identities, the series comparison
+with symbolic $n\ge2$, the three energy derivatives, the finite-mass
+endpoint powers, the tail iteration and its endpoint powers, and
+the converse estimates. Construction, compactness, integration of
+the quadratic forms, infinite series, regular variation and the
+passage from measure convergence to a pointwise density asymptotic
+are proved analytically in the preceding sections.
+
+\section*{Author contributions and AI disclosure}
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BNV17}
+M. Bonacini, B. Niethammer and J.~J.~L. Vel\'azquez,
+Self-similar solutions to coagulation equations with time-dependent
+tails: the case of homogeneity smaller than one,
+\emph{Comm. Partial Differential Equations} \textbf{43} (2018), 82--117.
+\href{https://arxiv.org/abs/1704.08905}{arXiv:1704.08905} (2017).
+
+\bibitem{CT19}
+J.~A. Ca\~nizo and S. Throm,
+The scaling hypothesis for Smoluchowski's coagulation equation
+with bounded perturbations of the constant kernel,
+\emph{J. Differential Equations} \textbf{270} (2021), 285--342.
+\href{https://arxiv.org/abs/1910.08015}{arXiv:1910.08015} (2019).
+
+\bibitem{FL05}
+N. Fournier and P. Lauren\c{c}ot,
+Existence of self-similar solutions to Smoluchowski's coagulation equation,
+\emph{Comm. Math. Phys.} \textbf{256} (2005), 589--609.
+\href{https://doi.org/10.1007/s00220-004-1258-5}{doi:10.1007/s00220-004-1258-5}.
+
+\bibitem{Jin26}
+Kaiwen Jin,
+Uniqueness of the Brownian coagulation similarity profile and weak
+convergence of the rescaled mass,
+\href{https://github.com/yuiyuiui/AI4MResearch/tree/59fa4c525e3a8839935c8d82badc28d2aa6d45ab/papers/brownian-coagulation-profile-and-convergence}{GitHub manuscript, revision \texttt{59fa4c5}},
+December 29, 2026.
+
+\bibitem{LNV16}
+P. Lauren\c{c}ot, B. Niethammer and J.~J.~L. Vel\'azquez,
+Oscillatory dynamics in Smoluchowski's coagulation equation with
+diagonal kernel, \emph{Kinet. Relat. Models} \textbf{11} (2018), 933--952.
+\href{https://arxiv.org/abs/1603.02929}{arXiv:1603.02929} (2016).
+
+\bibitem{Litsey26}
+Sean Litsey,
+Uniqueness of self-similar profiles for Smoluchowski's coagulation
+equation with kernels $x^\alpha y^\beta+x^\beta y^\alpha$,
+$\alpha\le0$, \href{https://hexagonmath.org/2612.11411v1}{Hexagon 2612.11411v1},
+December 29, 2026.
+
+\bibitem{MenonPego04}
+G. Menon and R.~L. Pego,
+Approach to self-similarity in Smoluchowski's coagulation equations,
+\emph{Comm. Pure Appl. Math.} \textbf{57} (2004), 1197--1232.
+\href{https://doi.org/10.1002/cpa.3048}{doi:10.1002/cpa.3048}.
+
+\bibitem{MenonPego05}
+G. Menon and R.~L. Pego,
+Dynamical scaling in Smoluchowski's coagulation equations: uniform
+convergence, \emph{SIAM J. Math. Anal.} \textbf{36} (2005), 1629--1651.
+\href{https://doi.org/10.1137/S0036141003430263}{doi:10.1137/S0036141003430263}.
+
+\bibitem{NTV16}
+B. Niethammer, S. Throm and J.~J.~L. Vel\'azquez,
+Self-similar solutions with fat tails for Smoluchowski's coagulation
+equation with singular kernels,
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}
+\textbf{33} (2016), 1223--1257.
+\href{https://arxiv.org/abs/1411.1602}{arXiv:1411.1602} (2014).
+
+\bibitem{NV11}
+B. Niethammer and J.~J.~L. Vel\'azquez,
+Self-similar solutions with fat tails for a coagulation equation
+with diagonal kernel,
+\emph{C. R. Math. Acad. Sci. Paris} \textbf{349} (2011), 559--562.
+\href{https://arxiv.org/abs/1103.2868}{arXiv:1103.2868}.
+
+\bibitem{NV13}
+B. Niethammer and J.~J.~L. Vel\'azquez,
+Self-similar solutions with fat tails for Smoluchowski's coagulation
+equation with locally bounded kernels,
+\emph{Comm. Math. Phys.} \textbf{318} (2013), 505--532.
+Erratum, ibid., 533--534.
+\href{https://arxiv.org/abs/1111.6379}{arXiv:1111.6379}.
+
+\bibitem{PW26}
+Qian Peng and Peiwei Wu,
+Global dynamical scaling for Smoluchowski's coagulation equation
+with the Brownian kernel,
+Zenodo preprint, December 30, 2026.
+\href{https://doi.org/10.5281/zenodo.25784465}{doi:10.5281/zenodo.25784465}.
+
+\bibitem{Throm17}
+S. Throm,
+Uniqueness of fat-tailed self-similar profiles to Smoluchowski's
+coagulation equation for a perturbation of the constant kernel,
+\emph{Mem. Amer. Math. Soc.} \textbf{271} (2021), no.~1328.
+\href{https://arxiv.org/abs/1704.01949}{arXiv:1704.01949} (2017).
+
+\bibitem{WW26}
+Haoyuan Wu and Zechen Wang,
+Uniqueness of the self-similar profile for the Brownian coagulation kernel,
+Zenodo preprint, December 28, 2026.
+\href{https://doi.org/10.5281/zenodo.25706818}{doi:10.5281/zenodo.25706818}.
+
+\end{thebibliography}
+\end{document}
