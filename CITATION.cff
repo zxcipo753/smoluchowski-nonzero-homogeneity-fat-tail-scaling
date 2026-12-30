@@ -1,5 +1,5 @@
 cff-version: "1.2.0"
-message: "Please cite the companion article for the mathematical results and this release for the verification program."
+message: "Please cite the companion article for the mathematical results and the software for the finite algebraic checks."
 type: software
 title: "Dynamical Scaling at Nonzero Homogeneity and the Brownian Fat-Tail Threshold for Smoluchowski's Coagulation Equation"
 authors:
@@ -10,7 +10,6 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.1"
 date-released: "2026-12-30"
 doi: "10.5281/zenodo.25785700"
 repository-code: "https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling"
@@ -28,6 +27,5 @@ preferred-citation:
   year: 2026
   month: 12
   date-released: "2026-12-30"
-  version: "1.0.1"
   doi: "10.5281/zenodo.25785700"
   url: "https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling"

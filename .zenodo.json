@@ -2,7 +2,6 @@
   "title": "Dynamical Scaling at Nonzero Homogeneity and the Brownian Fat-Tail Threshold for Smoluchowski's Coagulation Equation",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.1",
   "publication_date": "2026-12-30",
   "license": "cc-by-4.0",
   "access_right": "open",
@@ -16,7 +15,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For every homogeneity degree strictly between -1 and 1, a positive two-power kernel in Smoluchowski's coagulation equation admits a unit-mass datum for which no spatial dilation keeps the mass laws tight at late times. For x<sup>&lambda;</sup> + y<sup>&lambda;</sup> with 0 &lt; |&lambda;| &le; 1/2 and for a family of mixed kernels, all mass-conserving solutions converge after rescaling to a unique unit-mass profile.</p><p>For the Brownian kernel, convergence with number factor t to the normalized profile of index &theta; is equivalent to regular variation of the cumulative number above size R with index -&theta;, for 1/3 &lt; &theta; &lt; 1. The spatial normalization is unique up to asymptotic equivalence, and the profile has an explicit pointwise density asymptotic. At &theta; = 1/3, a solution exists exactly when the initial moment of order 1/3 is finite at infinity. In that case tN(t) tends to zero. For 2&kappa; + (x/y)<sup>p</sup> + (y/x)<sup>p</sup> with &kappa; &ge; 1 and 0 &lt; p &le; 1/3, the threshold is &theta; = p.</p>",
+  "description": "<p>For every degree -1 &lt; &lambda; &lt; 1, a common unit-mass datum with a logarithmic mass tail rules out late-time tightness on every spatial scale for every mass-conserving solution with kernel xy<sup>&lambda;-1</sup> + yx<sup>&lambda;-1</sup>. For x<sup>&lambda;</sup> + y<sup>&lambda;</sup> with 0 &lt; |&lambda;| &le; 613/1000 and for a class of finite mixtures, every mass-conserving solution of finite positive mass converges after rescaling to a unique profile.</p><p>For the Brownian kernel, a nonzero narrow limit of the number measures with factor t exists on some scale exactly when the initial Bernstein transform varies regularly at zero with index 1/3 &lt; &theta; &le; 1. Every such limit is a dilation of the normalized profile. Below index one the condition is regular variation of the cumulative number tail of index -&theta;. At index one it is slow variation of truncated mass. At index 1/3 a solution exists exactly when the initial moment of order 1/3 is finite at infinity, and then tN(t) tends to zero.</p><p>For 2&kappa; + (x/y)<sup>p</sup> + (y/x)<sup>p</sup> the classification includes 0 &lt; p &le; 17/50 and &kappa; &ge; p/(2-3p), with threshold p.</p>",
   "keywords": [
     "Smoluchowski coagulation equation",
     "dynamical scaling",
@@ -32,5 +31,6 @@
       "scheme": "url",
       "resource_type": "software"
     }
-  ]
+  ],
+  "version": "1.1.0"
 }

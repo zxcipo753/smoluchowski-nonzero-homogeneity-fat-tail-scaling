@@ -81,11 +81,12 @@ same(Z*Hsum - U*X - V*Y + (U+V-Z)*X*Y,
      (Z-U)*X*(1-Y) + (Z-V)*Y*(1-X))
 # y^p >= x^p > R^p, clear x^p in the critical excess estimate.
 same(U*(V-W) - V*(U-W), W*(V-U))
-# K/(1+z) <= kappa+1 for kappa>=1, z>=1, after multiplying by z.
+# K/(1+z) <= kappa+1 for kappa>=0, z>=1, after multiplying by z.
 z, kappa = symbols("z kappa")
 same((1+kappa)*(1+z)*z - (2*kappa*z+z**2+1),
      (z-1)*(1+kappa*z))
-positive_coeffs(X*(1+(1+Y)*(1+X)))    # z=1+X, kappa=1+Y
+positive_coeffs(X*(1+Y*(1+X)))          # z=1+X, kappa=Y
+positive_coeffs(X*(1+(1+Y)*(1+X)))      # original range kappa=1+Y
 # x<=y, x^a>=y^a and x^b>=y^b in the two-negative case.
 same(U*V+Z*W-U*W-Z*V, (U-Z)*(V-W))
 # Dilation exponent for a homogeneous loss after differentiating s^r F.
@@ -136,6 +137,84 @@ positive_coeffs(Z+g0*Y)  # g0=gamma
 same((2-p+p-(X-Y))/2,1-(X-Y)/2)
 # The slope order is by opposite monotonicity of tilt and test.
 same((X-Y)*(U-V), X*U+Y*V-X*V-Y*U)
+
+# Two lower bounds for the retained series.  Its tail is bounded by
+# (m/v) d_N times the extreme values of (n-v)/(n-m) for n>N.
+def series_bounds(power, rate, last):
+    assert 0 < power <= rate <= 1 and last >= 2
+    coeff = 1-power
+    total = F(0)
+    for index in range(2, last+1):
+        prior = coeff
+        coeff *= 1-power/index
+        assert prior-coeff == power*coeff/(index-power)
+        total += rate*coeff/(index-rate)
+    remainder = rate*coeff/power
+    return total+remainder, total+remainder*(last+1-power)/(last+1-rate)
+
+
+assert series_bounds(F(27,50), F(1), 8)[0] > F(1006,1000)
+assert series_bounds(F(17,50), half, 8)[0] > F(10005,10000)
+assert (half/F(2,5))*(1-F(2,5))*F(16,15) == F(4,5)
+# Uniform bounds for m0=(1-r+v)/2 in the mixture comparison.
+assert (F(3,5)+F(3,10))*(1-F(3,10)) > 2*F(3,10)
+same((F(3,5)+v)*(1-v)-2*v, F(3,5)-F(8,5)*v-v**2)
+assert -F(10,7)-F(10,17)+F(10,9)+third < 0
+
+# Proposition 11.1. A convex lower bound and its supporting line.
+def check_power_weight():
+    power = F(613, 1000)
+    rate = (1+power)/2
+    z = F(289, 1000)
+    coeff = F(1)
+    # Each triple is the term c/(a+b*z).
+    terms = []
+    for index in range(1, 9):
+        coeff *= 1-power/index
+        ratio = (index-rate)/rate
+        terms.append((coeff, ratio, 1/ratio-ratio))
+    terms.append((rate*coeff/power, F(1), (rate/(9-rate))**2-1))
+    assert all(c > 0 and min(a, a+b) > 0 for c, a, b in terms)
+    for endpoint in (0, 1):
+        tangent = sum(c*(a+2*b*z-b*endpoint)/(a+b*z)**2
+                      for c, a, b in terms)
+        assert tangent > 1+F(1, 5000)
+
+    # A fixed z rules out every admissible m at the upper bound.
+    power = F(614, 1000)
+    rate = (1+power)/2
+    z = F(288, 1000)
+    coeff = F(1)
+    value = F(0)
+    for index in range(1, 25):
+        coeff *= 1-power/index
+        ratio = index/rate-1
+        value += coeff*ratio/((1-z)*ratio**2+z)
+    value += rate*coeff*(25-power)/(power*(1-z)*(25-rate))
+    assert value < F(9998, 10000)
+    width = (1-rate)/8
+    for cell in range(8):
+        left = rate+cell*width
+        right = left+width
+        coeff = F(1)
+        derivative = F(0)
+        for index in range(1, 9):
+            coeff *= 1-power/index
+            high = (1-z)*(index/left-1)**2
+            low = (1-z)*(index/right-1)**2
+            if index == 1:
+                assert high < z
+                denominator = right**2*(high+z)**2
+            else:
+                assert low > z
+                denominator = left**2*(low+z)**2
+            derivative += index*coeff*(high-z)/denominator
+        derivative += F(9, 8)**2*coeff/(power*(1-z))
+        assert derivative < -F(9, 100)
+
+
+check_power_weight()
+
 print("PASS  variable rates, primitive squares and series for all n >= 2")
 
 # Polarization and energy identities. Use independent symbols for the two
@@ -169,6 +248,19 @@ same(2*h*dh_tail - (k_tail+DA_over_A_lower)*h**2,
      -(2-2*p-theta)*h**2-2*theta*(kappa-1)*P*h**2
      -2*theta*h*(A*hb+B*ha))
 same(2-2*p-theta, third+2*(third-p)+(1-theta))
+
+# Damping with the exact cost of each kernel, including the case
+# where only the strictly positive part remains.
+cost = symbols("cost")[0]
+same(2*L*A-(l1*a1+l2*a2)/2, (l1*a2+l2*a1)/2)
+same(2-(2-r)-gamma*(1-d), -(gamma*(1-d)-r))
+same(2*theta*(1-2*kappa*P)-(2-p)
+     -gamma*(theta-p-2*theta*cost*P),
+     -(2-p-2*theta+gamma*(theta-p))-2*theta*(2*kappa-gamma*cost)*P)
+same(2*kappa*(1-p)-p*(1+kappa), (2-3*p)*kappa-p)
+same((1-p)*(2-p-2*theta)+p*(theta-p), (1-theta)*(2-3*p))
+same(2-p-2*theta+theta-p, 1-2*p+(1-theta))
+
 print("PASS  polarization, all three energy derivatives and strict margins")
 
 # Exact vertex certificates for the piecewise-affine power bounds.
@@ -253,6 +345,16 @@ eps = F(1,24)
 assert third-F(5,3)+third+2*third+3*eps < 0
 assert 3-F(5,3)-1 > 0
 assert third+eps < 1-third
+
+# For d=v>1/2 the shell exponent differs from the one in the box.
+same((2-2*v)+(v-1), 1-v)
+same(2*(2-v)-(2-v)-1, 1-v)
+same(-(2-v)+v, -2*(1-v))
+same(v-(2-v)+2*(2-2*v), 2*(1-v))
+# Larger mixtures have r<2/5. The high-frequency margins are open.
+same(r-(2-r)+r+2*r, 5*(r-F(2,5)))
+assert 3*F(2,5)-2 < 0
+
 print("PASS  finite-mass endpoint exponents on both sums and four mixed regions")
 
 # Fat-tail bootstrap. Here x=p, y=theta. Split on theta=1-p and theta=2p.
@@ -315,6 +417,23 @@ same(1-theta-2,-1-theta)
 same(p-1+1,p)      # small sizes in the critical integral
 same((2-p)*theta-theta,theta*(1-p))
 same((theta-p)+(p+r)-theta,r)
+
+# At theta=1 use A>=c*q, B=O(q) and h=O(q^(2-p)).
+same(2*(2-p)-(2-p)-1, 1-p)
+same(2*(2-p)+p-(2-p), 2)
+same(2+p-(2-p), 2*p)
+# The enlarged parameter range has four full-dimensional cells.
+for first, small in ((True,True),(True,False),(False,True),(False,False)):
+    cells = [x, F(2,5)-x, y-x, 1-y,
+             1-x-y if first else x+y-1, 2*x-y if small else y-2*x]
+    corners = polygon(cells)
+    ell = y if first else 1-x
+    hp = y+1-2*x if small else 1
+    bound(corners,ell-x)
+    bound(corners,1+x+ell-y-(1-x))
+    bound(corners,4*x-2+ell-y+2*hp-x)
+    bound(corners,2-3*x,F(4,5))
+
 print("PASS  tail bootstrap, interpolation, contraction and both frequency endpoints")
 
 # Section 10. Clear the time denominators in the two profile identities.
@@ -327,5 +446,17 @@ same((1+p)-1,p)                         # dt = T du
 same(p*(1-(1-theta)/2-theta), p*(1-theta)/2)
 positive_coeffs(X*Y/2)                   # X=p, Y=1-theta
 same((p*(i-1))-1, p*i-1-p)             # remaining time integrand
+
+# With u and z=b_0(u)^p, multiply the number balance by u^2*z.
+mass, defect, u0, z0, pos, neg = symbols("mass defect u0 z0 pos neg")
+same(kappa*mass**2*z0+(z0*pos+defect*u0)*neg,
+     z0*(kappa*mass**2+pos*neg)+defect*neg*u0)
+# Truncating the excess at sqrt(R) and bounding beta on a first-hit
+# interval give the two tail powers and cancel all powers of B(T),T.
+same(half*(1-p)-(1-p), -(1-p)/2)
+same((1+p)-1-p, 0)
+same(-p+p, 0)
+assert 1-F(2,5) > 0
+
 print("PASS  converse scale equation and integrability at the initial time")
 print("All exact finite certificates passed.")
