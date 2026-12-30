@@ -2,21 +2,25 @@
 
 **Qian Peng and Peiwei Wu**
 
-Version 1.0.0 | December 30, 2026 | [Repository](https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling)
+Version 1.0.1 | December 30, 2026 | [Repository](https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling)
 
 [Read the manuscript source](main.tex) | [Exact checks](verify.py) | [Citation](CITATION.cff) | [Zenodo metadata](.zenodo.json)
 
 ## Results
 
-**Theorem A.** For each $-1<\lambda<1$, the kernel
-$x y^{\lambda-1}+y x^{\lambda-1}$ admits an explicit unit-mass datum for which no
-time-dependent spatial dilation keeps the mass laws tight at late times.
-Section 2 also gives a smooth kernel and an atomic solution with a dyadic oscillation.
+**Theorem A.** A single unit-mass datum with mass tail $1/\log R$ for $R\ge e$
+works for all kernels $x y^{\lambda-1}+y x^{\lambda-1}$ with $-1<\lambda<1$.
+Every mass-conserving solution from that datum satisfies a quantitative
+occupation bound, and no spatial dilation keeps its mass laws
+tight at late times. The separate smooth dyadic example in Section 2 excludes
+narrow convergence along every continuous scale tending to infinity.
 
 **Theorem B.** For $K=x^\lambda+y^\lambda$ with $0<|\lambda|\le1/2$, every
 mass-conserving weak solution converges after rescaling to the unique unit-mass
 profile. Sections 3-5 also treat the addition of $\eta(x^a y^b+x^b y^a)$ when
 $-1/3\le a\le b\le1/3$, $\lambda=a+b$, $0<|\lambda|\le1/3$ and $0\le\eta<1$.
+The stationary characterization requires both absolute collision integrability
+and the weak identity for every smooth compactly supported test on $(0,\infty)$.
 
 **Theorem C.** For the Brownian kernel, fix $1/3<\theta<1$. Convergence of the
 rescaled number measures with number factor $T$ to the normalized profile of index
@@ -27,9 +31,12 @@ $$
 T\Phi(1/S(T))=1,\qquad \Phi(k)=\int (1-e^{-kx})\,n_0(dx).
 $$
 
-The profile has density asymptotic to
-$\theta x^{-1-\theta}/\Gamma(1-\theta)$. Sections 6-10 prove the criterion,
-uniqueness, and the converse. For $2\kappa+(x/y)^p+(y/x)^p$ with $\kappa\ge1$
+Section 9 recovers the known pointwise density asymptotic
+$\theta x^{-1-\theta}/\Gamma(1-\theta)$ for the dynamically selected profile.
+Section 10 proves necessity for any solution and any positive scale yielding
+the specified normalized limit. The condition concerns the cumulative number
+tail even when the density is not regularly varying.
+For $2\kappa+(x/y)^p+(y/x)^p$ with $\kappa\ge1$
 and $0<p\le1/3$, the corresponding interval is $p<\theta<1$.
 
 For a regularly varying initial number density of index $-\rho$, one has
@@ -74,10 +81,21 @@ polygons. All proofs are self-contained in [the manuscript](main.tex), including
 the construction of solutions, compactness, the integral comparison, and the
 limiting arguments. No proof assumes an unrefereed preprint.
 
+## Version history
+
+- **v1.0.1** clarifies the stationary test class in Theorem B and the converse
+  in Theorem C, makes the continuous size cutoffs explicit, and gives precise
+  credit for earlier profile results and the comparison method. The verification
+  program is unchanged.
+- **v1.0.0** was the original release, archived at
+  [10.5281/zenodo.25785701](https://doi.org/10.5281/zenodo.25785701).
+
 ## Citation and license
 
 Use the preferred article citation in [CITATION.cff](CITATION.cff) for the paper.
-For the verification program, cite version 1.0.0 of the [repository](https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling).
+For the verification program, cite version 1.0.1 of the [repository](https://github.com/zxcipo753/smoluchowski-nonzero-homogeneity-fat-tail-scaling).
+The concept DOI [10.5281/zenodo.25785700](https://doi.org/10.5281/zenodo.25785700)
+identifies all versions.
 The release is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Author contributions and AI disclosure

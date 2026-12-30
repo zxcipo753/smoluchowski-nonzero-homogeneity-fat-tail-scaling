@@ -26,9 +26,10 @@
 
 \begin{abstract}
 For each degree $-1<\lambda<1$ we exhibit a strictly positive
-two-power coagulation kernel and a unit-mass datum for which no
-time-dependent spatial dilation keeps the mass laws tight at late
-times. For $x^\lambda+y^\lambda$ with $0<|\lambda|\le 1/2$ and for
+two-power coagulation kernel and a single unit-mass datum with a
+logarithmic mass tail. For every mass-conserving solution from this
+datum, no spatial dilation keeps the mass laws tight at late times.
+For $x^\lambda+y^\lambda$ with $0<|\lambda|\le 1/2$ and for
 a family of mixed perturbations, every mass-conserving solution
 converges after rescaling to a unique unit-mass profile. For the
 Brownian kernel we characterize attraction to infinite-mass profiles
@@ -36,8 +37,9 @@ by regular variation of the cumulative number tail. For a tail
 of index $-\theta$ with $0<\theta<1$, rescaling with number
 factor $t$ yields a nonzero normalized limit precisely when
 $\theta>1/3$. At $\theta=1/3$ the initial moment of order $1/3$
-at infinity decides existence, and every solution satisfies $tN(t)\to0$. We determine the spatial
-scale and the pointwise density asymptotic. The comparison argument
+at infinity decides existence, and every solution satisfies $tN(t)\to0$.
+We determine the spatial scale and recover the known pointwise
+density asymptotic for the selected profile. The comparison argument
 uses a quadratic form in logarithmic frequency and extends to
 $2\kappa+(x/y)^p+(y/x)^p$ for $\kappa\ge1$ and $0<p\le1/3$.
 \end{abstract}
@@ -59,25 +61,42 @@ lies.
 
 For the solvable kernels, Menon and Pego characterized the domains of
 attraction under weak convergence \cite{MenonPego04} and studied uniform
-convergence in self-similar variables \cite{MenonPego05}. For homogeneous
-kernels beyond those examples, Fournier and Lauren\c{c}ot
-\cite{FL05} established existence of finite-mass self-similar
-solutions. Fat-tailed profiles were constructed by Niethammer and
+convergence in self-similar variables \cite{MenonPego05}. Fournier and
+Lauren\c{c}ot \cite{FL05} constructed rapidly decaying finite-mass
+self-similar profiles for a class of homogeneous kernels including
+$x^\lambda+y^\lambda$ for $0<\lambda<1$. The existence theory
+recalled by Ca\~nizo and Mischler \cite[\S\,1.1]{CM11} covers
+$x^\alpha y^\beta+x^\beta y^\alpha$ with $-1<\alpha\le\beta<1$
+and $-1<\alpha+\beta<1$, hence both signs of the pure sum in
+Theorem~\ref{thm:B}. Ca\~nizo and Mischler
+\cite[Theorems~1.1, 1.5 and 1.6]{CM11} proved smoothness of finite-mass
+profiles, also for finite sums of the same degree. For a single pair
+they proved uniqueness given equal mass and equal moments of order
+$\beta$ when $\alpha=0$, or equal moments of orders $\alpha$ and
+$\beta$ and matching asymptotics at zero when $\alpha<0$.
+
+Fat-tailed profiles were constructed by Niethammer and
 Vel\'azquez for the diagonal kernel \cite{NV11} and for locally
-bounded kernels \cite{NV13}. The work of Niethammer, Throm and Vel\'azquez \cite{NTV16},
-first circulated in 2014, covers singular kernels including the
-Brownian kernel. The tail parameter in their existence theorem
-corresponds to $\theta$ below. Throm \cite{Throm17} treated
+bounded kernels \cite{NV13}. For singular kernels including the
+Brownian kernel, Niethammer, Throm and Vel\'azquez \cite{NTV16}
+proved existence, continuity and a pointwise tail law. Throm
+\cite{Throm18} established the tail law for a broader class of
+profiles. In separate work Throm \cite{Throm17} treated
 uniqueness of fat-tailed profiles for small perturbations of the
 constant kernel. Ca\~nizo and Throm \cite{CT19} proved dynamical
 scaling for small bounded perturbations of that kernel.
 
-Two phenomena bear directly on the limits of universality.
-Bonacini, Niethammer and Vel\'azquez \cite{BNV17} constructed
-finite-mass self-similar solutions with time-dependent tails when
-the larger-size exponent is one. Theorem~\ref{thm:A} follows
-the evolution of one explicit initial law and excludes tightness
-under \emph{every} spatial dilation. For diagonal coagulation,
+Bonacini, Niethammer and Vel\'azquez \cite[Theorem~1.2]{BNV17}
+constructed unit-mass profiles with different tail powers for the
+same kernels as in Theorem~\ref{thm:A}. Indeed, with $c=1-\lambda$,
+$x^c K(x,1)=1+x^{1+c}$ satisfies their condition (1.7) for
+$0<\delta<\min(c,1)$.
+Their family already rules out one common profile for all data.
+Each of their solutions remains tight on its own similarity scale.
+For a single datum with mass tail $1/\log R$, we prove the quantitative
+occupation estimate \eqref{eq:escape} and failure of late-time tightness on
+\emph{every} scale for \emph{every} mass-conserving solution from that datum.
+For diagonal coagulation,
 Lauren\c{c}ot, Niethammer and Vel\'azquez \cite{LNV16} analyzed
 oscillations in rescaled variables. Section~\ref{sec:construction}
 also exhibits the dyadic mechanism for atomic data and a smooth
@@ -94,22 +113,25 @@ uniqueness of the stationary profile at fixed mass. Kaiwen Jin
 and reports dynamical convergence from smooth, compactly supported
 unit-mass densities. Peng and Wu \cite{PW26} (December 30, 2026)
 give a global dynamical scaling result for every mass-conserving
-weak solution from finite positive mass. Sean Litsey \cite{Litsey26}
-(December 29, 2026) treats stationary uniqueness for a single
-symmetric power sum $x^\alpha y^\beta+x^\beta y^\alpha$ with
-$-1<\alpha\le0$ and $\alpha\le\beta<1$. In degree zero this
-includes the pair of reciprocal powers and excludes the full
-Brownian sum with its additional constant. The stationary question
-alone does not settle dynamical attraction.
+weak solution from finite positive mass.
 
-The finite-mass Brownian problem and the use of a mean profile by
-Wu and Wang \cite{WW26} motivate our choice of a time-dependent
-weight. Theorem~\ref{thm:B} concerns dynamics at nonzero degree.
-Theorem~\ref{thm:C} concerns infinite mass and gives both directions
-of the attraction criterion, including the normalization of the
-scale. All proofs in this paper are self-contained and assume no
-result from any unrefereed preprint. In particular, the recent
-manuscripts cited above supply context only.
+Sean Litsey \cite[Definition~1.1, Theorem~1.2 and \S\,1.3]{Litsey26}
+(December 29, 2026) treats stationary uniqueness at each fixed mass for a single
+symmetric power sum $x^\alpha y^\beta+x^\beta y^\alpha$ with
+$-1<\alpha\le0$ and $\alpha\le\beta<1$. Taking
+$(\alpha,\beta)=(\min(0,\lambda),\max(0,\lambda))$ covers the
+stationary pure sum in Theorem~\ref{thm:B} for both signs of
+$\lambda$. We give the change of normalization in
+Section~\ref{sec:finite-energy}. Theorem~\ref{thm:B} proves
+attraction for every mass-conserving solution and also treats
+genuine mixtures.
+
+Lemma~\ref{lem:sign} extends the variable-rate comparison of Wu and
+Wang \cite{WW26}. Their use of a mean profile motivates our
+time-dependent weight. For infinite mass, Theorem~\ref{thm:C}
+characterizes attraction to the normalized profile and determines
+the scale. All proofs are self-contained and use no result from
+an unrefereed preprint.
 
 \subsection{Weak solutions and notation}
 
@@ -140,6 +162,11 @@ on the open half-line. A self-similar profile means a measure whose indicated di
 solve \eqref{eq:weak} on positive time intervals. No uniqueness of the initial value
 problem is presupposed.
 
+For stationarity in Theorem~\ref{thm:B} we require, for \emph{every}
+$f\in C_c^\infty(0,\infty)$, both $\iint K|\Delta f|\,dg\,dg<\infty$
+and $\int(f-xf')\,dg+Q(g;f)=0$. Absolute integrability is a
+condition on $g$ for the whole test class.
+
 Throughout, $C$ denotes a finite positive constant which may change
 from line to line. Subscripts indicate particular dependencies. We write
 $xg$ for the measure $x\,g(dx)$ and $g(x)$ for a density when one exists.
@@ -162,9 +189,11 @@ There is no nonzero vague limit at the mass-preserving similarity scale. In fact
 time-dependent spatial dilation makes the mass laws uniformly tight at late times.
 \end{theorem}
 
-\noindent For $\lambda=1/2$ the two exponents are $-1/2,1$. A second example in
-Section~\ref{sec:construction} has strictly sublinear growth in each large argument
-and a smooth kernel which vanishes away from the diagonal.
+\noindent For $\lambda=1/2$ the two exponents are $-1/2,1$. The smooth kernel
+in the dyadic example of Section~\ref{sec:construction} has strictly sublinear
+growth in each large argument and vanishes away from the diagonal. For that
+example we exclude narrow convergence along every continuous scale tending
+to infinity.
 
 \begin{theorem}[Attraction at nonzero degree]\label{thm:B}
 For either of the following rates, every finite-mass datum admits a mass-conserving
@@ -185,20 +214,28 @@ More precisely, for $s=(1+(1-\lambda)Mt)^{1/(1-\lambda)}$,
   (D_{1/s})_\#(xn_t/M)\longrightarrow x g_*
 \]
 narrowly. The unit-mass number profile $g_*$ is unique for this clock and has a
-density. Its unit-mass evolution is $s^{-1}(D_s)_\#g_*$ with $M=1$. The same
-uniqueness holds for the stationary weak formulation on compactly supported smooth
-tests specified in Section~\ref{sec:finite-energy}.
+density. Its unit-mass evolution is $s^{-1}(D_s)_\#g_*$ with $M=1$.
+Moreover, $g_*$ is the unique nonnegative unit-mass measure $g$
+that satisfies, for every $f\in C_c^\infty(0,\infty)$, both
+\[
+  \iint K|\Delta f|\,dg\,dg<\infty
+  \qquad\text{and}\qquad
+  \int(f-xf')\,dg+Q(g;f)=0 .
+\]
 \end{theorem}
 
-\noindent The first family is itself the two-power model with one exponent zero. The
-second allows both exponents in the additional term to be nonzero.
+\noindent The stationary overlap with Litsey \cite{Litsey26} includes the
+first family and $\eta=0$ in the second. If $a=0$ or $b=0$, the second
+rate is $(1+\eta)(x^\lambda+y^\lambda)$, so a constant change of time
+gives the same overlap. For $\eta>0$ and $ab\ne0$ the mixture is genuine.
 
 \begin{theorem}[The Brownian tail threshold]\label{thm:C}
 Consider the family of degree-zero kernels
 \[
   K=2\kappa+(x/y)^p+(y/x)^p,\qquad 0<p\le1/3,\quad \kappa\ge1 .
 \]
-Let $\Phi(k)=F(n_0,k)$ for a nonzero datum with finite $(1\wedge x)n_0$. Suppose
+For a nonzero datum with finite $(1\wedge x)n_0$ write $\Phi(k)=F(n_0,k)$.
+Consider the condition
 \begin{equation}\label{eq:rv}
   \Phi(uk)/\Phi(k)\longrightarrow u^\theta\quad(k\downarrow0,\ u>0),
    \qquad 0<\theta<1.
@@ -208,6 +245,7 @@ $n_0((R,\infty))$ of index $-\theta$. It holds in particular for a number densit
 index $-\rho$ with $\rho=1+\theta$. A cumulative number tail of index $-\rho$ with
 $\rho>1$ would instead have finite first moment at infinity.
 
+For the following two assertions assume \eqref{eq:rv}.
 \begin{enumerate}
 \item If $\theta>p$, solutions exist. Define $S(T)$ for large $T$ by
 $T\Phi(1/S(T))=1$. For every solution,
@@ -223,9 +261,7 @@ $r^{-1}(D_{r^{1/\theta}})_\#g_*$, and it has a continuous density with
 \]
 For $n_0(x)\sim C x^{-1-\theta}$ one has
 $S(T)\sim(C\Gamma(1-\theta)T/\theta)^{1/\theta}$. Equation \eqref{eq:convergence}
-concerns measures, including data with atoms. Conversely, for any solution, narrow
-convergence to this $g_*$ with the number factor $T$ and any spatial scale implies
-\eqref{eq:rv} and asymptotic equivalence of that scale to $S(T)$.
+also applies to data with atoms.
 
 \item If $\theta<p$ there is no solution in the stated class. At $\theta=p$ one
 exists exactly when $\int_1^\infty x^p\,dn_0<\infty$. In this latter case every
@@ -234,7 +270,21 @@ solution satisfies $T N(n_T)\to0$. Thus no choice of spatial scale in
 $\mathbf{1}_{x\ge e}x^{-1-p}(\log x)^{-2}$. Even a pure power $x^{-1-p}$ above $e$
 fails the necessary integrability condition.
 \end{enumerate}
-For $0<\theta\le p$ there is no nonzero self-similar solution of the form
+
+\emph{Converse.} Fix $p<\theta<1$. Let $n_t$ be any solution in the weak
+class with $(1\wedge x)n_t$ finite and narrowly continuous, without any
+regular variation assumption. For any positive function $b(T)$, if
+\[
+  T(D_{1/b(T)})_\# n_T\longrightarrow g_* \qquad (T\to\infty)
+\]
+narrowly as finite number measures, where $g_*$ is the profile
+normalized by $F(g_*,q)\sim q^\theta$ at zero, then \eqref{eq:rv}
+holds and $b(T)/S(T)\to1$.
+The necessary regular variation is that of the cumulative number tail
+$n_0((R,\infty))$ of index $-\theta$. No density is required.
+
+Independently of any initial tail assumption, for $0<\theta\le p$
+there is no nonzero self-similar solution of the form
 $r^{-1}(D_{r^{1/\theta}})_\#g$.
 \end{theorem}
 
@@ -261,7 +311,7 @@ Sections~\ref{sec:finite}--\ref{sec:finite-energy} prove Theorem~\ref{thm:B}.
 For Theorem~\ref{thm:C}, Section~\ref{sec:critical} settles existence
 and the critical case. Sections~\ref{sec:entrance}--\ref{sec:tail-energy}
 establish attraction and uniqueness, and
-Sections~\ref{sec:density}--\ref{sec:converse} determine the density tail
+Sections~\ref{sec:density}--\ref{sec:converse} recover the known density tail
 and prove necessity. Section~\ref{sec:scope} records the limitations of
 the results.
 
@@ -311,9 +361,21 @@ rational times and rational frequencies and extend by equicontinuity. At each ti
 all subsequential measure limits coincide by separation. Applying this to arbitrary
 converging sequences of times gives continuity and uniform convergence against each
 bounded continuous test. A diagonal extraction treats increasing time intervals.
-Products on compact size rectangles pass to the limit by approximating continuous
-functions by sums of products, for instance by linear interpolation in both
-variables.
+
+For product limits take $0<h<R$ and a continuous cutoff
+$0\le\chi_{h,R}\le1$ equal to one on the inner rectangle $[h,R]^2$
+and supported in the slightly larger rectangle $[h/2,2R]^2$.
+Take the product of one-dimensional cutoffs with linear transitions
+on $[h/2,h]$ and $[R,2R]$. For a continuous integrand $G(x,y)$ approximate
+$\chi_{h,R}G/(w(x)w(y))$ uniformly by finite sums of products of
+continuous compactly supported functions of one size. Bilinear
+interpolation on the larger rectangle with zero boundary values
+and extension by zero gives such sums. Narrow convergence of the
+weighted laws and their bounded totals thus pass the integral of
+$\chi_{h,R}G$ against $n\otimes n$ to the limit, locally uniformly
+in time. The endpoint estimates below control $1-\chi_{h,R}$ as
+$h\downarrow0$ and $R\uparrow\infty$, even for laws with atoms
+on the rectangle boundaries.
 
 \subsection{Escape for a strictly positive two-power kernel}
 
@@ -336,11 +398,12 @@ $F_{-c}/k=\int x^{-c} L(kx)\,d\mu_t\le1$.
 For clipped rates the equality becomes an upper bound. Thus $W(t,k)\le e^{2t} W(0,k)$
 uniformly in the clipping. Since $1-L(z)\ge e^{-1}$ for $z\ge1$, this gives tightness
 on every bounded time interval. The same estimates give equicontinuity at each
-frequency. The preceding construction passes to a mass-conserving solution since on
-the support $K\le x+y$, and the collision integrals of bounded tests outside a large
-rectangle go to zero uniformly by mass tightness and bounded number. The initial
-measure already has finite number, so the bounded-rate construction here needs no
-initial cutoff.
+frequency. Pass first to the limit with the continuous cutoff $\chi_{1,R}$,
+on whose support $K_j=K$ for large $j$. On the support of the laws
+$K\le x+y$, so the remaining integrals for bounded tests tend uniformly
+to zero by mass tightness and bounded number. This gives a mass-conserving
+solution. The initial measure already has finite number, so the
+bounded-rate construction here needs no initial cutoff.
 
 For the full rate, at fixed $k$ we have
 \[
@@ -436,16 +499,35 @@ Substitution proves \eqref{eq:weak} by absolutely summable rates.
 Against $\exp(2\pi i\log_2 x)$ the mass law dilated by $1/s(t)$ integrates to
 $\exp(-2\pi i\log_2 s(t))$. For any continuous scale tending to infinity, $\log_2
 s(t)$ attains all sufficiently large integers and half-integers, so this integral has
-no limit. This example is separate from the strictly positive rate in
-Theorem~\ref{thm:A}.
+no limit. This excludes narrow convergence along such scales.
+The phase test alone leaves tightness undecided.
 
 \section{A sign lemma for powers of either sign}\label{sec:sign}
 
 \subsection{Comparison in logarithmic frequency}
 
-This is the comparison used for the positive assertions. With a signed difference of
-two number measures let $h_i$ be the difference of their transforms $F_i$ and
-$h=h_0$. We only need one integral representation, even for a positive index.
+The variable-rate comparison in Lemma~\ref{lem:sign} has a direct
+predecessor in the stationary Brownian argument of Haoyuan Wu and Zechen Wang
+\cite[\S\S\,3--4, Lemmas~4.1 and~4.3, equations~(4.7)--(4.9)]{WW26}
+(December 28, 2026, Zenodo
+\href{https://doi.org/10.5281/zenodo.25706818}{10.5281/zenodo.25706818}).
+For the negative power, they write a shifted fractional integral in
+logarithmic frequency, expand it into quadratic forms with rates
+$n-m$ minus the form at rate $m$, and use a telescoping series over
+$n\ge2$ to compensate for the negative term. Their symmetric form is
+twice our one-sided form. In our notation they take $v=1/3$ and
+$2/3\le m\le11/12$.
+
+Here the exponent $v$ varies, the endpoint $m=1$ is allowed, and
+one shifted integral acting on the higher transform treats either
+sign of the power. That transform may grow at high frequency.
+Sections~\ref{sec:finite-energy} and~\ref{sec:tail-energy} use the
+comparison in an energy with a moving weight on entire dynamical
+paths. The proof below is self-contained and uses neither the
+results nor the proof of Wu and Wang.
+
+For two number measures let $h_i$ be the difference of their
+transforms $F_i$ and set $h=h_0$.
 
 \begin{lemma}[Logarithmic comparison]\label{lem:sign}
 Let $0<v<1$ and take $u=h_\ell$, $V=h_{\ell-v}$ where both transforms are finite for
@@ -657,10 +739,16 @@ For $y$ bounded below the small-$x$ contribution vanishes by the same moment
 estimates, and $y>R$ costs at most $C R^{d-1}$. This proves uniform control of the
 size cutoffs on compact positive-time intervals.
 
-On compact rectangles the rate is eventually unchanged. For smooth tests the second
-bound integrates in time down to zero by \eqref{eq:moment} and its clipped versions,
-since $y^d\min(y,1)\le y$. Endpoint terms converge against the mass laws. This
-constructs the required solution.
+Multiply the full symmetric integrand by the continuous compactly
+supported cutoff $\chi_{h,R}$ of Section~\ref{sec:construction}.
+It equals one on $[h,R]^2$, and $K_j=K$ eventually on its support
+in $[h/2,2R]^2$. The product limit with $w=x$ applies there.
+The preceding estimates on the two orderings remove the cutoff
+uniformly on compact positive-time intervals. For smooth tests the
+second bound integrates in time down to zero by \eqref{eq:moment}
+and its clipped versions, since $y^d\min(y,1)\le y$. Thus a short
+initial time interval has uniformly small cost. Endpoint terms
+converge against the mass laws. This constructs the required solution.
 
 \subsection{Entire paths in similarity variables}
 
@@ -710,8 +798,12 @@ scaling. In detail, with $s_j=e^{\tau_j}$, put
 With this parameter $r$ the equation has right side $Q/(1-\lambda)$. The paths
 converge in mass on compact positive $r$ intervals to
 $r^{-1/(1-\lambda)}(D_{r^{1/(1-\lambda)}})_\#g_{\log r/(1-\lambda)}$.
-The positive-time cutoff estimates above pass \eqref{eq:weak} with this same factor
-to the limit.
+Insert the continuous cutoff $\chi_{h,R}$, equal to one on $[h,R]^2$
+and supported in $[h/2,2R]^2$, before taking the product limit for
+the mass laws. The remaining dilation $r^{1/(1-\lambda)}$ stays
+bounded above and away from zero on each such time interval. Thus
+the positive-time size estimates above remove the cutoff uniformly,
+giving \eqref{eq:weak} with the same factor $1/(1-\lambda)$.
 
 In particular the equation for $F_d$ holds along characteristics. For $d>0$ justify
 the unbounded test $x^d H(qx)$ by truncating it at height $m$ and sending $m$ to
@@ -853,17 +945,19 @@ the mass proves the dynamical assertion of Theorem~\ref{thm:B}.
 
 \subsection{Stationarity on compact tests}
 
-We now assume only that $g$ has unit mass and satisfies
+Let $M_1(g)=1$. Assume for every $f\in C_c^\infty(0,\infty)$ both
 \[
-\int(f-xf')\,dg+Q(g;f)=0
+  \iint K|\Delta f|\,dg\,dg<\infty
+  \qquad\text{and}\qquad
+  \int(f-xf')\,dg+Q(g;f)=0 .
 \]
-on compactly supported smooth tests in $(0,\infty)$ with finite absolute collision
-integrals. We show that the preceding uniqueness applies. Use the actual smallest and
-largest powers in $K$, say $-c',d'$ (include 0), omitting a term of coefficient zero.
-If $c'>0$, choose a compact interval of positive measure with a test equal to the
-identity near it. Collisions with a sufficiently small partner have difference equal
-to that partner's size, so $\int_0^1 x^{1-c'}dg<\infty$. This also holds from mass if
-$c'=0$.
+Write $-c',d'$ for the smallest and largest powers in $K$,
+including zero and omitting terms of zero coefficient. If $c'>0$,
+choose a compact interval $I\subset(0,\infty)$ with $g(I)>0$ and
+a test equal to the identity near $I$. For $y\in I$ and all
+sufficiently small $x$, $\Delta f=x$ and $K(x,y)\ge C_I x^{-c'}$
+with $C_I>0$. Absolute integrability for this test therefore forces
+$\int_0^1 x^{1-c'}\,dg<\infty$. For $c'=0$ this follows from mass.
 
 Test next with $H(qx)-qx$ cut off at both ends by smooth rescalings on
 $[\epsilon,2\epsilon]$ and $[R,2R]$. Its first two derivatives stay bounded by the
@@ -881,13 +975,22 @@ increases with $R$, and on $x,y\ge R$ its collision loss is at least $R H(1)^2$.
 gives \eqref{eq:truncated} up to a fixed constant.
 
 In physical time \eqref{eq:moment}--\eqref{eq:defect} follow by integrating from any
-positive starting time and then sending it to zero, using $F(g,ks)/(ks)\to1$. The
-smooth cutoff collision bounds and the positive-time estimates of
-Section~\ref{sec:finite} now apply. In particular the dilates solve \eqref{eq:weak}
-for compact smooth tests and extend to bounded Lipschitz tests vanishing at zero by
-pointwise approximation with a common Lipschitz bound (cut off near zero and infinity
-and smooth at a smaller scale). Thus the profile falls under the comparison already
-proved.
+positive starting time and then sending it to zero, using $F(g,ks)/(ks)\to1$.
+For every $f\in C_c^\infty(0,\infty)$ we have both
+$\iint K|\Delta f|\,dg\,dg<\infty$ and $\int(f-xf')\,dg+Q(g;f)=0$.
+Apply these two statements to $f(s\,\cdot)$ and differentiate
+$s^{-1}\int f(sx)\,dg(x)$ in physical time. Since $ds/dt=s^\lambda$,
+homogeneity gives \eqref{eq:weak} for the dilates. The positive-time
+bounds of Section~\ref{sec:finite} extend the equation to bounded
+Lipschitz tests vanishing at zero by pointwise approximation with
+a common Lipschitz bound (cut off near zero and infinity and smooth
+at a smaller scale). Thus the preceding comparison gives $g=g_*$.
+
+Conversely, the same bounds give absolute integrability for every
+compact smooth test at $g_*$. They dominate the collision integrand
+under dilations near $s=1$, so the right side of \eqref{eq:weak}
+is continuous there. Differentiating the self-similar evolution at
+$s=1$ gives the stationary identity for each such test.
 
 \subsection{Absolute continuity of the finite-mass profile}
 
@@ -914,6 +1017,15 @@ is $O(R^{d-1})$,
 and $R^{-1}\int_R^{2R} z^2\,dg_*\le 2\int_R^\infty z\,dg_*$.
 Both tend to zero by $d<1$ and finite mass. Hence
 $g_*(dz)=J(z)dz/z^2$.
+
+For the pure sum this also identifies the normalization in
+\cite[Definition~1.1]{Litsey26}. Writing $J_g$ for the flux of $g$,
+our identity is $z^2g_*=J_{g_*}$ almost everywhere. Since the flux
+is quadratic, $\phi=g_* /(1-\lambda)$ satisfies
+$z^2\phi=(1-\lambda)J_\phi$ and has mass $1/(1-\lambda)$.
+Litsey's fixed-mass uniqueness therefore covers this stationary
+case. Here the comparison of entire paths gives uniqueness and
+attraction together.
 
 This completes the proof of Theorem~\ref{thm:B}.
 
@@ -1036,12 +1148,17 @@ For the collision limit, at $x\le y$ the Lipschitz bound is $C_f x^{1-p}y^p$, an
 smooth tests it can be replaced by $C_f x^{1-p} y^p\min(y,1)$ when $x\le1$. For $1\le
 x\le y$ use boundedness of the test and $K\le C_\kappa y^p$.
 
-On compact positive-time intervals the small-$x$ cost tends to zero by the number
-bound and the large-$y$ cost by the $p$-tail estimate. For smooth tests the integral
-is $O_f(1+t^{-p})$ on bounded time intervals, using $\int_0^1 x^{1-p}dn\le
-N^p(\int_0^1 x\,dn)^{1-p}$. This proves \eqref{eq:weak} and sufficiency. The same
-size estimates hold for arbitrary solutions by \eqref{eq:number} and the vanishing
-small mass bound.
+Insert the continuous cutoff $\chi_{h,R}$ equal to one on $[h,R]^2$
+and supported in $[h/2,2R]^2$. On its support $K_j=K$ for large $j$,
+so the product limit of Section~\ref{sec:construction} applies with
+$w=1\wedge x$. On compact positive-time intervals the small-$x$
+cost tends uniformly to zero by the number bound and the large-$y$
+cost by the $p$-tail estimate. By symmetry these bounds remove the
+cutoff. For smooth tests the integral is $O_f(1+t^{-p})$ on bounded
+time intervals, using $\int_0^1 x^{1-p}dn\le N^p(\int_0^1 x\,dn)^{1-p}$.
+This controls the initial time interval uniformly and proves
+\eqref{eq:weak} and sufficiency. The same size estimates hold for
+arbitrary solutions by \eqref{eq:number} and the vanishing small mass bound.
 
 If $D_0<\infty$ then $\Phi(k)=o(k^p)$ by dominated convergence, separately below and
 above size 1. Thus \eqref{eq:rv} with $\theta<p$ is impossible for solutions. If
@@ -1132,9 +1249,8 @@ forcing $g=0$.
 
 \subsection{Rescaled limits and tightness of the number laws}
 
-We turn to attraction for $\theta>p$. Throughout the remainder
-of the proof of Theorem~\ref{thm:C} let $p<\theta<1$. For small $k$
-and all $t\ge0$ we have
+Fix $p<\theta<1$. For the forward implication we assume
+\eqref{eq:rv} for the initial law. For small $k$ and all $t\ge0$ we have
 \[
   A(n_t,k)\le C k^{-p}\Phi(k).
 \]
@@ -1159,10 +1275,14 @@ smallness of number and $p$-moment tails at infinity by dyadic summation.
 
 At zero the number bound suffices for tightness of the weighted laws $(1\wedge
 x)\nu_r^{(T)}$. For fixed $q$, $A$ and $B$ are uniformly bounded by the same tails
-and \eqref{eq:interpolation}, giving time equicontinuity of $F$. The compactness
-argument and the positive-time cutoff estimates of Section~\ref{sec:critical} give a
-limiting weak path $\nu_r$ on $0<r<\infty$. In particular, the transforms converge
-and
+and \eqref{eq:interpolation}, giving time equicontinuity of $F$.
+Extract a subsequence of the weighted laws by Section~\ref{sec:construction}.
+In the collision term first take the product limit with the continuous
+cutoff $\chi_{h,R}$ equal to one on $[h,R]^2$ and supported in
+$[h/2,2R]^2$. The number and $p$-tail bounds remove it uniformly
+on compact positive $r$ intervals as in Section~\ref{sec:critical}.
+This gives a limiting weak path $\nu_r$ on $0<r<\infty$. In
+particular, the transforms converge and
 \begin{equation}\label{eq:limit-bounds}
   \begin{split}
    N(\nu_r)&\le[(\kappa+1)r]^{-1},\qquad F(\nu_r,q)\le q^\theta,\\
@@ -1376,6 +1496,24 @@ proves uniqueness without any stationary uniqueness input.
 
 \section{The pointwise density tail}\label{sec:density}
 
+Continuity and the pointwise power law are known. In the published
+version of their paper, Niethammer, Throm and Vel\'azquez
+\cite[Theorem~1.1 and \S\,3]{NTV16} construct profiles with continuous
+mass density $h(x)\sim(1-\theta)x^{-\theta}$ in their normalization.
+Their number density is $h(x)/x$. The kernels of Theorem~\ref{thm:C}
+satisfy their conditions (8)--(11) with $a=b=p$. Their index
+$\rho$ is our $\theta$, and their integrability condition (12)
+for a power tail reads $\theta>p$. Sebastian Throm
+\cite[Proposition~1.9 and Theorem~1.10]{Throm18} gives the truncated
+mass normalization and the pointwise number-density law for a
+broader class of profiles. We use the numbering of arXiv:1703.09192.
+
+We give a direct, self-contained derivation for the dynamically
+selected profile, retaining the normalization $F(g_*,q)\sim q^\theta$.
+The contributions of Theorem~\ref{thm:C} concern dynamical selection,
+uniqueness in this normalization over the full range $p<\theta<1$,
+the converse and the critical threshold.
+
 \subsection{Truncated mass and the flux identity}
 
 Write $g=g_*$, $U(z)=\int_{(0,z]}x\,dg$. First
@@ -1455,14 +1593,27 @@ claimed pointwise limit
 \lim_{z\to\infty}z^{1+\theta}g(z)=\frac{\theta}{\Gamma(1-\theta)}.
 \]
 
+To compare constants, set $\phi=\theta g$. By quadraticity of the
+flux, \eqref{eq:flux} becomes
+$z^2\phi=(1-\theta)U_\phi+J_\phi$, where $U_\phi,J_\phi$ are
+computed with $\phi$ in place of $g$. By \eqref{eq:truncated-mass},
+$U_\phi(z)\sim C_0 z^{1-\theta}$ with
+$C_0=\theta^2/\Gamma(2-\theta)$. The rescaling
+$\phi_a(x)=a\phi(ax)$ with $a=C_0^{1/\theta}$ gives
+$U_{\phi_a}(z)\sim z^{1-\theta}$. Its density coefficient is
+$a^{-\theta}\theta^2/\Gamma(1-\theta)=1-\theta$, as in
+\cite{NTV16,Throm18}.
+
 \section{Converse for the domain of attraction}\label{sec:converse}
 
-Suppose $p<\theta<1$ and a solution in the infinite-mass weak class, with no regular
-variation assumed, satisfies
+Fix $p<\theta<1$. Take any solution in the weak class of
+Theorem~\ref{thm:C} and any positive function $b(t)$. Without
+assuming regular variation of the initial law or the scale, suppose
 \[
   t(D_{1/b(t)})_\# n_t\longrightarrow g_*
 \]
-narrowly for some positive sizes $b(t)$. Write $g=g_*$ and $F_*(q)=F(g,q)$. We prove
+narrowly as finite number measures, with the normalized profile of
+index $\theta$. Write $g=g_*$ and $F_*(q)=F(g,q)$. We prove
 that \eqref{eq:rv} holds and $b(t)/S(t)\to1$. This also identifies the normalization
 among all spatial rescalings with the same limit.
 
@@ -1506,7 +1657,8 @@ self-similar solution. By \eqref{eq:balance} for $\nu^{(j)}$, the integrals of t
 total collision rates over each compact time interval converge to exactly the
 integral on the right, by their endpoint numbers.
 
-For a continuous compact cutoff in the two sizes, convergence follows from narrow
+With the continuous compactly supported size cutoff $\chi_{h,R}$
+of Section~\ref{sec:construction}, convergence follows from narrow
 convergence and local boundedness of the numbers. Subtract the cutoff integrals
 from the total rates. By nonnegativity,
 as the cutoffs increase to one the upper limit of the omitted integral
@@ -1578,6 +1730,13 @@ divergence of $B$, and these $T$ necessarily tend to infinity with the size. Div
 by the assertion at $q=1$ proves \eqref{eq:rv} at every small frequency. Bracketing
 with $q=1\pm\epsilon$ in the last limit yields $B(T)/S(T)\to1$, as required.
 
+Since $B(T)/b(T)\to1$, also $b(T)/S(T)\to1$. By
+Section~\ref{sec:critical}, \eqref{eq:rv} gives regular variation
+of the cumulative number tail. Even when a density exists it need
+not be regularly varying. For example, the density
+$\mathbf{1}_{x\ge e}x^{-1-\theta}(1+\tfrac12\sin x)$ has tail
+$R^{-\theta}/\theta+O(R^{-1-\theta})$ by integration by parts,
+whereas its ratio at $2x$ and $x$ oscillates.
 This proves the converse and completes the proof of Theorem~\ref{thm:C}.
 
 \section{Scope and obstructions}\label{sec:scope}
@@ -1703,6 +1862,14 @@ tails: the case of homogeneity smaller than one,
 \emph{Comm. Partial Differential Equations} \textbf{43} (2018), 82--117.
 \href{https://arxiv.org/abs/1704.08905}{arXiv:1704.08905} (2017).
 
+\bibitem{CM11}
+J.~A. Ca\~nizo and S. Mischler,
+Regularity, local behavior and partial uniqueness for self-similar
+profiles of Smoluchowski's coagulation equation,
+\emph{Rev. Mat. Iberoam.} \textbf{27} (2011), no.~3, 803--839.
+\href{https://doi.org/10.4171/RMI/653}{doi:10.4171/RMI/653}.
+\href{https://arxiv.org/abs/0803.1462}{arXiv:0803.1462} (2008).
+
 \bibitem{CT19}
 J.~A. Ca\~nizo and S. Throm,
 The scaling hypothesis for Smoluchowski's coagulation equation
@@ -1733,7 +1900,7 @@ diagonal kernel, \emph{Kinet. Relat. Models} \textbf{11} (2018), 933--952.
 Sean Litsey,
 Uniqueness of self-similar profiles for Smoluchowski's coagulation
 equation with kernels $x^\alpha y^\beta+x^\beta y^\alpha$,
-$\alpha\le0$, \href{https://hexagonmath.org/2612.11411v1}{Hexagon 2612.11411v1},
+$\alpha\le0$, \href{https://hexagonmath.org/2612.11411v1}{hex:2612.11411v1},
 December 29, 2026.
 
 \bibitem{MenonPego04}
@@ -1753,8 +1920,9 @@ B. Niethammer, S. Throm and J.~J.~L. Vel\'azquez,
 Self-similar solutions with fat tails for Smoluchowski's coagulation
 equation with singular kernels,
 \emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}
-\textbf{33} (2016), 1223--1257.
-\href{https://arxiv.org/abs/1411.1602}{arXiv:1411.1602} (2014).
+\textbf{33} (2016), no.~5, 1223--1257.
+\href{https://doi.org/10.1016/j.anihpc.2015.04.002}{doi:10.1016/j.anihpc.2015.04.002}.
+Earlier version, \href{https://arxiv.org/abs/1411.1602}{arXiv:1411.1602} (2014).
 
 \bibitem{NV11}
 B. Niethammer and J.~J.~L. Vel\'azquez,
@@ -1777,6 +1945,14 @@ Global dynamical scaling for Smoluchowski's coagulation equation
 with the Brownian kernel,
 Zenodo preprint, December 30, 2026.
 \href{https://doi.org/10.5281/zenodo.25784465}{doi:10.5281/zenodo.25784465}.
+
+\bibitem{Throm18}
+Sebastian Throm,
+Tail behaviour of self-similar profiles with infinite mass for
+Smoluchowski's coagulation equation,
+\emph{J. Stat. Phys.} \textbf{170} (2018), 1215--1241.
+\href{https://doi.org/10.1007/s10955-018-1980-6}{doi:10.1007/s10955-018-1980-6}.
+\href{https://arxiv.org/abs/1703.09192}{arXiv:1703.09192} (2017).
 
 \bibitem{Throm17}
 S. Throm,
